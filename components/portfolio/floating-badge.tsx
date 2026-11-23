@@ -44,20 +44,28 @@ const ITEMS: FloatingItemConfig[] = [
 ];
 
 export const FloatingBadge = React.memo(function FloatingBadge() {
-  const [mounted, setMounted] = React.useState(false);
+  const [isDesktop, setIsDesktop] = React.useState(false);
 
   React.useEffect(() => {
-    setMounted(true);
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    setIsDesktop(mediaQuery.matches);
+
+    const handler = (e: MediaQueryListEvent) => {
+      setIsDesktop(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
   }, []);
 
-  if (!mounted) return null;
+  if (!isDesktop) return null;
 
   return (
-    <>
+    <div className="hidden lg:block">
       {ITEMS.map((config) => (
         <FloatingItem key={config.id} config={config} />
       ))}
-    </>
+    </div>
   );
 });
 
@@ -93,17 +101,23 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
 
     // Set initial position if not already landed
     if (!state.hasLanded) {
-      const isDesktop = window.innerWidth > 900;
       let initialX: number;
       if (config.spawnXRatio > 0.5) {
-        initialX = Math.max(16, isDesktop ? window.innerWidth * config.spawnXRatio : window.innerWidth * 0.7 - badgeWidth / 2);
+        // Right side margin: outside central 768px content column
+        const rightMarginStart = (window.innerWidth + 768) / 2 + 16;
+        initialX = Math.min(
+          window.innerWidth - badgeWidth - 20,
+          Math.max(rightMarginStart, window.innerWidth * config.spawnXRatio)
+        );
       } else {
-        initialX = Math.max(16, isDesktop ? window.innerWidth * config.spawnXRatio : 20);
+        // Left side margin: outside central 768px content column
+        const leftMarginEnd = Math.max(20, (window.innerWidth - 768) / 2 - badgeWidth - 16);
+        initialX = Math.max(20, Math.min(leftMarginEnd, window.innerWidth * config.spawnXRatio));
       }
 
       state.x = initialX;
       state.y = config.initialY;
-      state.targetY = window.innerWidth > 640 ? config.targetYDesktop : config.targetYMobile;
+      state.targetY = config.targetYDesktop;
 
       el.style.setProperty("--bx", `${state.x}px`);
       el.style.setProperty("--by", `${state.y}px`);

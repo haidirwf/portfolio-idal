@@ -58,7 +58,8 @@ interface Bubble {
   opacity: number;
 }
 
-const FISH_COUNT = 14;
+const FISH_COUNT_DESKTOP = 5;
+const FISH_COUNT_MOBILE = 3;
 const NODE_COUNT = 15;
 
 export const FishBackground = React.memo(function FishBackground() {
@@ -85,6 +86,56 @@ export const FishBackground = React.memo(function FishBackground() {
     let height = 0;
     let dpr = 1;
 
+    // Initialize fish school
+    const varieties: Fish["variety"][] = ["primary", "amber", "crimson", "silver", "primary"];
+    const fishList: Fish[] = [];
+
+    function createFish(i: number, isMobile: boolean): Fish {
+      const startX = Math.random() * (width || 800);
+      const startY = Math.random() * (height || 600);
+      const startAngle = Math.random() * Math.PI * 2;
+      // Elegant, proportioned koi lengths (scaled down on mobile for calm, uncrowded feel)
+      const length = isMobile ? 75 + Math.random() * 35 : 105 + Math.random() * 55;
+      const depth = 0.8 + Math.random() * 0.3; // scale & opacity depth
+
+      const nodes: Point[] = [];
+      const segLength = (length * depth) / (NODE_COUNT - 1);
+      for (let j = 0; j < NODE_COUNT; j++) {
+        nodes.push({
+          x: startX - Math.cos(startAngle) * j * segLength,
+          y: startY - Math.sin(startAngle) * j * segLength,
+        });
+      }
+
+      // On mobile only 1 fish follows touch; on desktop 2 fish are curious
+      const isCurious = isMobile ? i === 0 : i % 2 === 0;
+      const orbitOffset = i * 1.1;
+      const orbitRadius = isMobile ? 45 + (i % 2) * 15 : 65 + (i % 3) * 20;
+
+      return {
+        x: startX,
+        y: startY,
+        vx: Math.cos(startAngle),
+        vy: Math.sin(startAngle),
+        angle: startAngle,
+        targetAngle: startAngle,
+        turnSpeed: 0.018 + Math.random() * 0.015,
+        baseSpeed: (0.55 + Math.random() * 0.35) * depth,
+        speed: (0.55 + Math.random() * 0.35) * depth,
+        length: length * depth,
+        nodes,
+        tailWag: Math.random() * Math.PI * 2,
+        wagSpeed: 0.024 + Math.random() * 0.012, // Slow, majestic tail sway
+        finPhase: Math.random() * Math.PI * 2,
+        variety: varieties[i % varieties.length],
+        depth,
+        eatingTimer: 0,
+        isCurious,
+        orbitOffset,
+        orbitRadius,
+      };
+    }
+
     function resize() {
       if (!canvas) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -94,6 +145,15 @@ export const FishBackground = React.memo(function FishBackground() {
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
+
+      const isMobile = width < 768;
+      const targetCount = isMobile ? FISH_COUNT_MOBILE : FISH_COUNT_DESKTOP;
+      while (fishList.length < targetCount) {
+        fishList.push(createFish(fishList.length, isMobile));
+      }
+      while (fishList.length > targetCount) {
+        fishList.pop();
+      }
     }
 
     resize();
@@ -171,6 +231,17 @@ export const FishBackground = React.memo(function FishBackground() {
     let mouseTimeout: ReturnType<typeof setTimeout>;
 
     function handlePointerMove(e: PointerEvent) {
+      if (e.pointerType === "touch") {
+        // Subtle, brief reaction on mobile touch so fish don't crowd thumb
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        mouseActive = true;
+        clearTimeout(mouseTimeout);
+        mouseTimeout = setTimeout(() => {
+          mouseActive = false;
+        }, 1200);
+        return;
+      }
       mouseX = e.clientX;
       mouseY = e.clientY;
       mouseActive = true;
@@ -205,56 +276,6 @@ export const FishBackground = React.memo(function FishBackground() {
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handleWindowPointerDown);
-
-    // Initialize fish school
-    const varieties: Fish["variety"][] = ["primary", "amber", "crimson", "silver"];
-    const fishList: Fish[] = [];
-
-    for (let i = 0; i < FISH_COUNT; i++) {
-      const startX = Math.random() * (width || 800);
-      const startY = Math.random() * (height || 600);
-      const startAngle = Math.random() * Math.PI * 2;
-      // Balanced, elegant koi lengths (110px to 175px)
-      const length = 110 + Math.random() * 65;
-      const depth = 0.8 + Math.random() * 0.3; // scale & opacity depth
-
-      const nodes: Point[] = [];
-      const segLength = (length * depth) / (NODE_COUNT - 1);
-      for (let j = 0; j < NODE_COUNT; j++) {
-        nodes.push({
-          x: startX - Math.cos(startAngle) * j * segLength,
-          y: startY - Math.sin(startAngle) * j * segLength,
-        });
-      }
-
-      // About half of the fish love swarming around the cursor!
-      const isCurious = i % 2 === 0;
-      const orbitOffset = i * 0.95;
-      const orbitRadius = 65 + (i % 4) * 22; // 65px to 130px spacing around cursor
-
-      fishList.push({
-        x: startX,
-        y: startY,
-        vx: Math.cos(startAngle),
-        vy: Math.sin(startAngle),
-        angle: startAngle,
-        targetAngle: startAngle,
-        turnSpeed: 0.018 + Math.random() * 0.015,
-        baseSpeed: (0.55 + Math.random() * 0.35) * depth,
-        speed: (0.55 + Math.random() * 0.35) * depth,
-        length: length * depth,
-        nodes,
-        tailWag: Math.random() * Math.PI * 2,
-        wagSpeed: 0.024 + Math.random() * 0.012, // Slow, majestic tail sway
-        finPhase: Math.random() * Math.PI * 2,
-        variety: varieties[i % varieties.length],
-        depth,
-        eatingTimer: 0,
-        isCurious,
-        orbitOffset,
-        orbitRadius,
-      });
-    }
 
     let animationFrameId: number;
     let lastTime = performance.now();
