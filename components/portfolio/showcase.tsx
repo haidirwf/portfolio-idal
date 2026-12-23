@@ -93,8 +93,23 @@ export function Showcase({ projects }: { projects: ProjectSummary[] }) {
         </div>
       </div>
 
+      {/* Empty state when all current projects are archived */}
+      {displayProjects.length === 0 && (
+        <div className="py-10 px-4 border-y border-border text-center space-y-1.5">
+          <p className="text-sm font-medium text-foreground">
+            {t("Proyek baru sedang disiapkan", "New projects are on the way")}
+          </p>
+          <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+            {t(
+              "Topologi jaringan sebelumnya telah diarsipkan. Kamu tetap bisa melihatnya di halaman arsip proyek.",
+              "Previous network topology labs have been archived. You can still browse them in the projects archive."
+            )}
+          </p>
+        </div>
+      )}
+
       {/* Projects List View */}
-      {view === "list" && (
+      {displayProjects.length > 0 && view === "list" && (
         <ul
           className="border-t border-border"
           onMouseEnter={() => setIsHoveringList(true)}
@@ -158,7 +173,7 @@ export function Showcase({ projects }: { projects: ProjectSummary[] }) {
       )}
 
       {/* Projects Grid View */}
-      {view === "grid" && (
+      {displayProjects.length > 0 && view === "grid" && (
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
           {displayProjects.map((p) => (
             <li

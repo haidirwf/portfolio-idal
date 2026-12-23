@@ -9,6 +9,7 @@ export interface ProjectSummary {
   github: string;
   demo?: string;
   featured: boolean;
+  archived?: boolean;
   tags: string[];
   deviceType: "router" | "switch";
 }
@@ -58,6 +59,7 @@ export const PROJECTS: Project[] = [
     stack: ["Cisco Packet Tracer", "Inter-VLAN 802.1Q", "DHCP Server /28", "OSPF 100", "EIGRP 10", "GRE Tunnel", "Extended ACL"],
     github: "https://github.com/haidirwf/portfolio-idal",
     featured: true,
+    archived: true,
     tags: ["Enterprise Network", "VLAN", "OSPF & EIGRP", "ACL Security"],
     deviceType: "switch",
     architectureId: "VLAN 10/20/21/30/40 (/28) -> Router 802.1Q Subinterfaces & DHCP -> Core Multilayer Switch (OSPF 100 & EIGRP 10 Redistribution + Server 8.8.8.0/28) -> GRE Tunnel (100.100.100.0/30) -> Edge Branch Routers & Extended ACL.",
@@ -609,6 +611,7 @@ D EX  192.168.30.0/28 [170/2560512] via 20.20.20.2, GigabitEthernet1/0/4
     stack: ["Cisco Packet Tracer", "OSPFv2", "RIPv2", "Route Redistribution", "Cisco IOS"],
     github: "https://github.com/haidirwf/portfolio-idal",
     featured: true,
+    archived: true,
     tags: ["Routing", "OSPF", "RIPv2"],
     deviceType: "router",
     architectureId: "Router0 (OSPF Area 0, Gig0/0: 10.10.10.1/30, Gig0/1: 192.168.10.1/24) <-> Router1 (ASBR - OSPF Area 0 Gig0/0 & RIPv2 Gig0/1, Gig0/2: 192.168.20.1/24) <-> Router2 (RIPv2, Gig0/0: 10.10.20.2/30, Gig0/1: 192.168.30.1/24).",
@@ -1025,6 +1028,7 @@ Reply from 192.168.30.10: bytes=32 time<1ms TTL=126
     stack: ["Cisco Packet Tracer", "Standard ACL", "Network Security", "Cisco IOS"],
     github: "https://github.com/haidirwf/portfolio-idal",
     featured: true,
+    archived: true,
     tags: ["Security", "ACL", "Cisco"],
     deviceType: "router",
     architectureId: "LAN Subnet (PC0: 192.168.10.10 - DITERIMA, PC1: 192.168.10.20 - DITOLAK) -> Router0 (10.10.10.0/30) -> Router1 (ACL Filter on Gig0/1 Out) -> Server0 (192.168.20.10).",
@@ -1390,6 +1394,7 @@ Ping statistics for 192.168.20.10:
     stack: ["Cisco Packet Tracer", "NAT Overload", "PAT", "Cisco IOS", "Edge Security"],
     github: "https://github.com/haidirwf/portfolio-idal",
     featured: false,
+    archived: true,
     tags: ["NAT", "PAT", "Networking"],
     deviceType: "router",
     architectureId: "Local LAN (PC0: 192.168.10.10, PC1: 192.168.10.20) -> Router-NAT (Gig0/1 Inside: 192.168.10.1, Gig0/0 Outside: 1.1.1.1/30) -> Router-ISP (Gig0/0: 1.1.1.2/30, Gig0/1: 192.168.20.1) -> Server-INTERNET (192.168.20.0/24).",
@@ -1666,6 +1671,7 @@ Reply from 192.168.20.10: bytes=32 time<1ms TTL=126
     stack: ["Cisco Packet Tracer", "STP", "PVST+", "BPDU Guard", "Switching"],
     github: "https://github.com/haidirwf/portfolio-idal",
     featured: false,
+    archived: true,
     tags: ["STP", "Switching", "L2 Infrastructure"],
     deviceType: "switch",
     architectureId: "Switch1 (Root Bridge, Priority 4096, Fa0/1 & Fa0/2 Designated) <-> Switch2 (Backup Root, Priority 8192, Fa0/1 Root, Fa0/2 Designated) <-> Switch3 (Non-Root, Priority 32768, Fa0/1 Root, Fa0/2 Alternate/Blocking).",
@@ -1954,7 +1960,7 @@ export function getProjects(): Project[] {
 }
 
 export function getProjectSummaries(): ProjectSummary[] {
-  return PROJECTS.map((p) => ({
+  return PROJECTS.filter((p) => !p.archived).map((p) => ({
     title: p.title,
     slug: p.slug,
     descriptionId: p.descriptionId,
@@ -1965,6 +1971,7 @@ export function getProjectSummaries(): ProjectSummary[] {
     github: p.github,
     demo: p.demo,
     featured: p.featured,
+    archived: p.archived,
     tags: p.tags,
     deviceType: p.deviceType,
   }));

@@ -13,6 +13,7 @@ export function AllProjectsContent() {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = React.useState("");
   const [view, setView] = React.useState<ViewMode>("list");
+  const [showArchived, setShowArchived] = React.useState(false);
   const [hoveredIdx, setHoveredIdx] = React.useState<number | null>(null);
 
   React.useEffect(() => {
@@ -33,10 +34,14 @@ export function AllProjectsContent() {
     }
   };
 
+  const activeProjects = React.useMemo(() => PROJECTS.filter((p) => !p.archived), []);
+  const archivedProjects = React.useMemo(() => PROJECTS.filter((p) => p.archived), []);
+
   const filteredProjects = React.useMemo(() => {
-    if (!searchQuery.trim()) return PROJECTS;
+    const source = showArchived ? archivedProjects : activeProjects;
+    if (!searchQuery.trim()) return source;
     const query = searchQuery.toLowerCase();
-    return PROJECTS.filter(
+    return source.filter(
       (p) =>
         p.title.toLowerCase().includes(query) ||
         p.descriptionId.toLowerCase().includes(query) ||
@@ -44,7 +49,7 @@ export function AllProjectsContent() {
         p.stack.some((s) => s.toLowerCase().includes(query)) ||
         p.tags.some((tag) => tag.toLowerCase().includes(query))
     );
-  }, [searchQuery]);
+  }, [searchQuery, showArchived, activeProjects, archivedProjects]);
 
   return (
     <div className="py-8 sm:py-12 space-y-8">
@@ -75,18 +80,36 @@ export function AllProjectsContent() {
         </p>
       </header>
 
-      {/* Controls Bar: Search & View Toggle */}
+      {/* Controls Bar: Search, Archive Toggle & View Toggle */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-        {/* Search */}
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t("Cari proyek, protokol, atau teknologi...", "Search projects, protocols...")}
-            className="w-full pl-8 pr-3 py-1.5 text-xs font-mono rounded-lg bg-secondary/40 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-          />
+        <div className="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          {/* Search */}
+          <div className="relative flex-1 max-w-sm">
+            <Search className="absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t("Cari proyek, protokol, atau teknologi...", "Search projects, protocols...")}
+              className="w-full pl-8 pr-3 py-1.5 text-xs font-mono rounded-lg bg-secondary/40 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
+            />
+          </div>
+
+          {archivedProjects.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowArchived((prev) => !prev)}
+              className={`self-start sm:self-auto h-8 px-3 rounded-lg border text-xs font-mono transition-colors ${
+                showArchived
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {showArchived
+                ? t(`Arsip (${archivedProjects.length})`, `Archive (${archivedProjects.length})`)
+                : t(`Lihat arsip (${archivedProjects.length})`, `View archive (${archivedProjects.length})`)}
+            </button>
+          )}
         </div>
 
         {/* View Toggle */}
