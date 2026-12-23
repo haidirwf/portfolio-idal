@@ -10,6 +10,11 @@ export interface ProjectSummary {
   demo?: string;
   featured: boolean;
   archived?: boolean;
+  category?: "web" | "uiux" | "network";
+  icon?: string;
+  badges?: { label: string; color: string }[];
+  award?: string;
+  role?: string;
   tags: string[];
   deviceType: "router" | "switch";
 }
@@ -40,6 +45,187 @@ export interface Project extends ProjectSummary {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    title: "ITQAN — Sistem Mutaba'ah Tahfidz Terpadu",
+    slug: "itqan-sistem-mutabaah-tahfidz-terpadu",
+    descriptionId: "Platform mutaba'ah & evaluasi tahfidz terpadu berbasis website untuk pesantren dan sekolah Islam. Mencatat setoran santri dalam < 15 detik, kalkulasi target 30 Juz berbasis baris mushaf Madinah, multi-halaqoh, rapor A4, dan laporan otomatis ke WhatsApp wali santri.",
+    descriptionEn: "Integrated tahfidz memorization tracking & evaluation web platform for Islamic boarding schools. Features < 15-second fast talaqqi logging, 30-Juz pacing based on Madinah mushaf lines, multi-halaqoh management, A4 PDF reports, and direct WhatsApp guardian updates.",
+    overviewId: "ITQAN (الإتقان — kesempurnaan dan kemantapan) adalah platform mutaba'ah tahfidz terpadu generasi baru yang dirancang khusus untuk memodernisasi tata kelola pembelajaran dan penjagaan Al-Qur'an pada pondok pesantren, madrasah, sekolah Islam terpadu, dan rumah tahfidz.",
+    overviewEn: "ITQAN (الإتقان — perfection and mastery) is a next-generation tahfidz tracking platform built to modernize Qur'an memorization governance for Islamic boarding schools, madrasahs, integrated Islamic schools, and tahfidz centers.",
+    problemId: "Buku mutaba'ah fisik konvensional rentan rusak, tercecer, dan menyebabkan asimetri informasi bagi orang tua santri. Sementara itu, sistem informasi pesantren umum sering terlalu birokratis dan menyita waktu talaqqi muhaffizh.",
+    problemEn: "Conventional physical mutaba'ah books are easily lost or damaged and leave parents without timely visibility. Meanwhile, generic school systems are often too bureaucratic and distract teachers during talaqqi sessions.",
+    solutionId: "Membangun aplikasi web bergaya Clean Enterprise dengan fast-logging satu tangan (< 15 detik), kalkulasi 9.060 baris mushaf Madinah (15 baris/halaman), pacing kurikulum 3 tahun (30 Juz), multi-halaqoh terisolasi, rapor PDF A4, dan direct wa.me ke wali santri.",
+    solutionEn: "Built a Clean Enterprise web platform featuring one-handed fast logging (< 15s), 9,060-line Madinah mushaf calculation (15 lines/page), a 3-year 30-Juz curriculum pacing engine, isolated multi-halaqoh rooms, A4 PDF reports, and direct WhatsApp guardian reporting.",
+    cover: "/projects/itqan/hero-preview.webp",
+    icon: "/projects/itqan/logo.svg",
+    gallery: [
+      "/projects/itqan/hero-preview.webp"
+    ],
+    year: "2026",
+    category: "web",
+    badges: [
+      { label: "version 1.0.0", color: "bg-[#0070BA]/10 text-[#0070BA] border-[#0070BA]/30" },
+      { label: "MIT License", color: "bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/30" },
+      { label: "React 19.2", color: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30" },
+      { label: "Vite 8.3", color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30" },
+      { label: "TypeScript 6.0", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30" },
+      { label: "Tailwind CSS 3.4", color: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30" },
+      { label: "Motion 14.1", color: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30" },
+      { label: "Supabase", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" },
+    ],
+    stack: ["React 19", "Vite 8", "TypeScript", "Tailwind CSS", "Motion", "Radix UI", "React Router v7", "Supabase"],
+    github: "https://github.com/FaishalFaiz/ITQAN-Sistem-Mutabaah-Tahfidz-Terpadu",
+    demo: "https://itqan.id",
+    featured: true,
+    tags: ["Web App", "UI/UX", "Clean Enterprise", "EdTech", "Supabase"],
+    deviceType: "router",
+    articleContentId: `
+### 1. Filosofi Produk & Latar Belakang
+
+**ITQAN** (*الإتقان — kesempurnaan dan kemantapan*) dibangun dengan filosofi antarmuka **Clean Enterprise** (terinspirasi dari standar portal SIAP IDN). Platform ini mengedepankan efisiensi pencatatan setoran satu tangan (*fast-logging* < 15 detik), granularitas standar baris mushaf Madinah (15 baris per halaman), kalkulasi pacing kurikulum 3 tahun (30 Juz), manajemen multi-halaqoh terisolasi, serta keterbukaan informasi progres santri langsung ke WhatsApp orang tua.
+
+* **Memuliakan Waktu Talaqqi:** Guru berfokus menyimak bacaan santri (*sima'an*), bukan disibukkan menatap layar ponsel.
+* **Keadilan Satuan Baris Riil (9.060 Baris / 30 Juz):** Menghitung progres berbasis baris mushaf Madinah 15 baris/halaman secara adil, baik untuk setoran bertahap (3–5 baris) maupun hafalan penuh.
+* **Sinergi Rumah & Asrama:** Memberikan ketenangan hati bagi wali santri melalui laporan harian otomatis yang sopan, rapi, dan terstruktur.
+
+---
+
+### 2. Pilar Fitur Utama
+
+* **Pencatatan Setoran Kilat (< 15 Detik):** Auto-lock santri, searchable combobox 114 surah, pemisahan *Ziyadah* & *Muroja'ah*, serta 3 predikat mutu (*Mumtaz*, *Jayyid*, *I'adah*).
+* **Status Harian & Logika Rekomendasi Otomatis:** Klasifikasi dinamis harian — **Tercapai** (Emerald), **Tidak Tercapai** (Merah), dan **Belum Setor** (Amber).
+* **Mesin Pacing Kurikulum 3 Tahun (30 Juz):** Menghitung sisa hari, akumulasi baris hafalan, dan rekomendasi target harian ideal agar santri khatam dalam 36 bulan (1.095 hari).
+* **Manajemen Multi-Halaqoh Terisolasi:** *Halaqah Switcher* tanpa reload, kode akses unik 6-karakter (\`HLQ-XXXX\`), isolasi data santri penuh, dan onboarding wizard.
+* **Notifikasi WhatsApp Wali Santri (Direct \`wa.me\`):** 3 template laporan siap kirim (*Ziyadah*, *Muroja'ah*, dan *Rekapitulasi Harian*) tanpa perlu menyimpan kontak.
+* **Cetak Rapor Tahfidz Resmi (A4 / PDF):** Kop lembaga, rincian perolehan juz, grafik kelancaran talaqqi, catatan pembimbing, dan blok tanda tangan resmi.
+* **Validasi Email Mendalam:** Pengecekan sintaksis RFC, blokir email sementara (*disposable*), verifikasi DNS MX publik (Cloudflare & Google DoH), serta simulasi handshake SMTP.
+* **Local-First & Cloud Sync:** Penyimpanan lokal instan yang tersinkronisasi dua arah dengan PostgreSQL Supabase saat online.
+
+---
+
+### 3. Standar Desain UI/UX (Clean Enterprise)
+
+| Unsur Desain | Penerapan & Standar Nilai |
+| :--- | :--- |
+| **Identitas Institusi** | Solid Blue (#0070BA, hover #005C9E, latar lembut #EBF5FB) |
+| **Status Sukses / Mumtaz** | Emerald (#047857 / #ECFDF5) |
+| **Status Defisit / I'adah** | Red (#B91C1C / #FEF2F2) |
+| **Status Belum Setor / Pending** | Amber (#B45309 / #FFFBEB) |
+| **Netral & Teks** | Slate Palette (#0F172A teks utama, #64748B redup, #E2E8F0 border) |
+| **Tipografi** | Inter (font-sans), ukuran hierarkis 10px–36px |
+| **Kontur & Sudut** | Solid Border 1px (#E2E8F0), sudut rounded-xl, bayangan halus |
+| **Kebijakan Anti-Clutter** | Nol gradien gelap berlebihan, nol glassmorphism buram |
+
+---
+
+### 4. Peta Rute & Navigasi Aplikasi
+
+| Rute URL | Akses | Deskripsi & Fungsi |
+| :--- | :--- | :--- |
+| **/** | Publik | Landing page resmi (hero preview, fitur, demo talaqqi, FAQ) |
+| **/login** | Publik | Login Muhaffizh via Supabase Auth |
+| **/signup** | Publik | Registrasi akun baru dengan validasi email mendalam |
+| **/onboarding-halaqah** | Terotentikasi | Inisialisasi ruang halaqoh pertama |
+| **/pilih-halaqoh** | Terotentikasi | Pemilihan ruang halaqoh aktif multi-ruang |
+| **/beranda** | Terotentikasi | Dasbor utama, StatCards, fast-setoran form, daftar santri |
+| **/santri/:id** | Terotentikasi | Detail santri, riwayat mutaba'ah, tren harian, ekspor CSV |
+| **/halaqah** | Terotentikasi | Manajemen ruang halaqoh & kode akses guru pendamping |
+
+---
+
+### 5. Teknologi & Instalasi Cepat
+
+* **Core:** React 19.2 + Vite 8.3 + TypeScript 6.0 (strict)
+* **UI & Animasi:** Tailwind CSS 3.4, Radix UI, Motion 14.1, Lucide React, Sonner
+* **Routing & Backend:** React Router v7 + Supabase JS v2.109 (PostgreSQL & Auth)
+
+\`\`\`bash
+git clone https://github.com/FaishalFaiz/ITQAN-Sistem-Mutabaah-Tahfidz-Terpadu.git
+cd ITQAN-Sistem-Mutabaah-Tahfidz-Terpadu
+npm install
+npm run dev
+\`\`\`
+
+---
+
+### 6. Lisensi & Dokumentasi
+
+Proyek ini didistribusikan di bawah lisensi terbuka **MIT License** untuk mendukung kemaslahatan pendidikan Al-Qur'an di pesantren, madrasah, dan rumah tahfidz modern.
+`,
+    articleContentEn: `
+### 1. Product Philosophy & Background
+
+**ITQAN** (*الإتقان — perfection and mastery*) is built with a **Clean Enterprise** interface philosophy (inspired by SIAP IDN portal standards). It prioritizes one-handed fast memorization logging (< 15 seconds), Madinah mushaf line granularity (15 lines/page), a 3-year 30-Juz curriculum pacing engine, isolated multi-halaqoh management, and transparent daily progress reports directly to parents' WhatsApp.
+
+* **Honoring Talaqqi Time:** Teachers stay focused on listening to students' recitation rather than wrestling with slow forms.
+* **Fair Line-Based Progress (9,060 Lines / 30 Juz):** Measures progress fairly using standard 15-line Madinah mushaf pages, whether logging 3–5 lines or full pages.
+* **Home & Dormitory Synergy:** Gives parents peace of mind through structured, polite, and instant daily updates.
+
+---
+
+### 2. Core Feature Pillars
+
+* **Fast Talaqqi Logging (< 15 Seconds):** Auto-lock student selection, searchable 114-surah combobox, separate *Ziyadah* & *Muroja'ah* tracking, and 3 quality grades (*Mumtaz*, *Jayyid*, *I'adah*).
+* **Daily Status & Auto Recommendation:** Dynamic daily classification — **Achieved** (Emerald), **Unmet** (Red), and **Not Logged** (Amber).
+* **3-Year Curriculum Pacing Engine (30 Juz):** Computes remaining days, accumulated lines, and ideal daily targets to stay on track for 36-month completion (1,095 days).
+* **Isolated Multi-Halaqoh Management:** Instant *Halaqah Switcher* without page reload, unique 6-char access codes (\`HLQ-XXXX\`), strict data isolation, and onboarding wizard.
+* **WhatsApp Guardian Reporting (Direct \`wa.me\`):** 3 ready-to-send report templates (*Ziyadah*, *Muroja'ah*, and *Daily Recap*) without saving phone numbers first.
+* **Official A4 / PDF Tahfidz Report:** Printable institutional report with letterhead, juz summary, fluency charts, teacher notes, and signature block.
+* **Multi-Tier Email Validation:** RFC syntax validation, disposable email blocking, public DNS MX lookup (Cloudflare & Google DoH), and SMTP handshake check.
+* **Local-First & Cloud Sync:** Instant browser storage synchronized bidirectionally with Supabase PostgreSQL when online.
+
+---
+
+### 3. UI/UX Design Standards (Clean Enterprise)
+
+| Design Element | Standard & Value |
+| :--- | :--- |
+| **Institution Primary** | Solid Blue (#0070BA, hover #005C9E, soft surface #EBF5FB) |
+| **Success / Mumtaz** | Emerald (#047857 / #ECFDF5) |
+| **Deficit / I'adah** | Red (#B91C1C / #FEF2F2) |
+| **Pending / Not Logged** | Amber (#B45309 / #FFFBEB) |
+| **Neutral & Text** | Slate Palette (#0F172A primary, #64748B muted, #E2E8F0 border) |
+| **Typography** | Inter (font-sans), structured 10px–36px hierarchy |
+| **Contours & Elevation** | 1px Solid Border (#E2E8F0), rounded-xl, subtle shadows |
+| **Anti-Clutter Policy** | No heavy dark gradients, no muddy glassmorphism |
+
+---
+
+### 4. Application Route Map
+
+| Route URL | Access | Description & Purpose |
+| :--- | :--- | :--- |
+| **/** | Public | Official landing page (hero preview, features, interactive demo, FAQ) |
+| **/login** | Public | Muhaffizh login via Supabase Auth |
+| **/signup** | Public | Account registration with multi-tier email validation |
+| **/onboarding-halaqah** | Authenticated | First halaqoh classroom setup wizard |
+| **/pilih-halaqoh** | Authenticated | Active halaqoh selector for multi-class teachers |
+| **/beranda** | Authenticated | Main dashboard, StatCards, fast-logging form, student list |
+| **/santri/:id** | Authenticated | Student detail, mutaba'ah history, daily trend, CSV export |
+| **/halaqah** | Authenticated | Halaqoh management & co-teacher access codes |
+
+---
+
+### 5. Tech Stack & Quick Start
+
+* **Core:** React 19.2 + Vite 8.3 + TypeScript 6.0 (strict)
+* **UI & Motion:** Tailwind CSS 3.4, Radix UI, Motion 14.1, Lucide React, Sonner
+* **Routing & Backend:** React Router v7 + Supabase JS v2.109 (PostgreSQL & Auth)
+
+\`\`\`bash
+git clone https://github.com/FaishalFaiz/ITQAN-Sistem-Mutabaah-Tahfidz-Terpadu.git
+cd ITQAN-Sistem-Mutabaah-Tahfidz-Terpadu
+npm install
+npm run dev
+\`\`\`
+
+---
+
+### 6. License & Documentation
+
+Distributed under the open **MIT License** to support Qur'anic education in modern Islamic boarding schools, madrasahs, and tahfidz centers.
+`
+  },
   {
     title: "Enterprise VLAN & Inter-VLAN Router-on-a-Stick",
     slug: "enterprise-vlan-inter-vlan-routing",
@@ -1972,6 +2158,11 @@ export function getProjectSummaries(): ProjectSummary[] {
     demo: p.demo,
     featured: p.featured,
     archived: p.archived,
+    category: p.category,
+    icon: p.icon,
+    badges: p.badges,
+    award: p.award,
+    role: p.role,
     tags: p.tags,
     deviceType: p.deviceType,
   }));

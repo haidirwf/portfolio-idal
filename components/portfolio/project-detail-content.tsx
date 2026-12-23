@@ -19,7 +19,9 @@ import {
   Terminal,
   Copy,
   Check,
-  FileDown
+  FileDown,
+  Github,
+  BookOpen
 } from "lucide-react";
 
 export function ProjectDetailContent({ slug }: { slug: string }) {
@@ -45,7 +47,11 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
           className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-mono text-xs gap-2")}
         >
           <ArrowLeft className="size-3.5" />
-          <span>{t("Kembali ke Topologi", "Back to Topologies")}</span>
+          <span>
+            {project.category === "web" || project.category === "uiux"
+              ? t("Kembali ke Proyek", "Back to Projects")
+              : t("Kembali ke Topologi", "Back to Topologies")}
+          </span>
         </Link>
       </div>
 
@@ -54,8 +60,8 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         <div className="flex items-center gap-3">
           <div className="size-8 sm:size-9 rounded-lg bg-secondary/50 border border-border/60 shrink-0 grid place-items-center p-1 overflow-hidden">
             <Image
-              src={project.deviceType === "switch" ? "/projects/perangkatjaringan/Switch.png" : "/projects/perangkatjaringan/Router.png"}
-              alt={project.deviceType === "switch" ? "Switch" : "Router"}
+              src={project.icon || (project.deviceType === "switch" ? "/projects/perangkatjaringan/Switch.png" : "/projects/perangkatjaringan/Router.png")}
+              alt={project.icon ? project.title : project.deviceType === "switch" ? "Switch" : "Router"}
               width={36}
               height={36}
               className="size-full object-contain"
@@ -69,6 +75,23 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         <p className="text-sm sm:text-base text-muted-foreground font-sans max-w-2xl leading-relaxed">
           {t(project.descriptionId, project.descriptionEn)}
         </p>
+
+        {/* README-style badges */}
+        {project.badges && project.badges.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            {project.badges.map((badge) => (
+              <span
+                key={badge.label}
+                className={cn(
+                  "inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] font-medium",
+                  badge.color
+                )}
+              >
+                {badge.label}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Links & Download Bar */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -106,12 +129,27 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
               target="_blank"
               rel="noreferrer"
               className={cn(
+                buttonVariants({ variant: "default", size: "sm" }),
+                "h-8 font-mono text-xs gap-1.5 rounded-lg px-3 shadow-xs"
+              )}
+            >
+              <ExternalLink className="size-3.5" />
+              <span>{project.category === "web" || project.category === "uiux" ? "Live Website" : "Demo / Documentation"}</span>
+            </a>
+          )}
+
+          {project.github && (project.category === "web" || project.category === "uiux") && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(
                 buttonVariants({ variant: "outline", size: "sm" }),
                 "h-8 font-mono text-xs gap-1.5 rounded-lg bg-background border-border/80 px-3"
               )}
             >
-              <ExternalLink className="size-3.5" />
-              <span>Demo / Documentation</span>
+              <Github className="size-3.5" />
+              <span>GitHub Repository</span>
             </a>
           )}
         </div>
@@ -200,9 +238,15 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
       {(project.articleContentId || project.articleContentEn) && (
         <section className="space-y-6 sm:border sm:border-border/80 sm:bg-card/60 sm:p-8 sm:rounded-xl sm:shadow-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-border/40">
-            <Terminal className="size-4 text-primary" />
+            {project.category === "web" || project.category === "uiux" ? (
+              <BookOpen className="size-4 text-primary" />
+            ) : (
+              <Terminal className="size-4 text-primary" />
+            )}
             <h2 className="text-base sm:text-lg font-bold font-sans tracking-tight text-foreground">
-              {t("Panduan Konfigurasi & Lab Step-by-Step", "Step-by-Step Lab & Configuration Tutorial")}
+              {project.category === "web" || project.category === "uiux"
+                ? t("Overview & Dokumentasi (README)", "Overview & Documentation (README)")
+                : t("Panduan Konfigurasi & Lab Step-by-Step", "Step-by-Step Lab & Configuration Tutorial")}
             </h2>
           </div>
 

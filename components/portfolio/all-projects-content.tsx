@@ -172,8 +172,8 @@ export function AllProjectsContent() {
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="size-6 rounded-md bg-secondary/50 border border-border/60 shrink-0 grid place-items-center p-0.5 overflow-hidden">
                       <Image
-                        src={p.deviceType === "switch" ? "/projects/perangkatjaringan/Switch.png" : "/projects/perangkatjaringan/Router.png"}
-                        alt={p.deviceType === "switch" ? "Switch" : "Router"}
+                        src={p.icon || (p.deviceType === "switch" ? "/projects/perangkatjaringan/Switch.png" : "/projects/perangkatjaringan/Router.png")}
+                        alt={p.icon ? p.title : p.deviceType === "switch" ? "Switch" : "Router"}
                         width={24}
                         height={24}
                         className="size-full object-contain"
@@ -234,8 +234,8 @@ export function AllProjectsContent() {
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="size-5 rounded bg-secondary/50 border border-border/60 shrink-0 grid place-items-center p-0.5 overflow-hidden">
                       <Image
-                        src={p.deviceType === "switch" ? "/projects/perangkatjaringan/Switch.png" : "/projects/perangkatjaringan/Router.png"}
-                        alt={p.deviceType === "switch" ? "Switch" : "Router"}
+                        src={p.icon || (p.deviceType === "switch" ? "/projects/perangkatjaringan/Switch.png" : "/projects/perangkatjaringan/Router.png")}
+                        alt={p.icon ? p.title : p.deviceType === "switch" ? "Switch" : "Router"}
                         width={20}
                         height={20}
                         className="size-full object-contain"
