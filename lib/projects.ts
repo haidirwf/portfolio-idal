@@ -56,10 +56,10 @@ export const PROJECTS: Project[] = [
     problemEn: "Many SMBs lose buyers to slow WhatsApp replies, spend hours on manual admin (checking variants, totals, bank transfers), and lose 8%–15% margins to marketplace commissions.",
     solutionId: "Menyediakan etalase mikro cepat dengan checkout langsung ke WhatsApp (0% fee), agen AI otonom berbasis Gemini Function Calling, Vision OCR untuk verifikasi struk transfer otomatis ke status PAID, dan pengumpul ulasan pasca-pembayaran.",
     solutionEn: "Delivers a fast micro-catalogue with direct 0%-fee WhatsApp checkout, an autonomous Gemini Function Calling AI agent, Vision OCR receipt verification that marks orders PAID, and automated post-payment review collection.",
-    cover: "/projects/tautanai/cover.svg",
+    cover: "/projects/tautanai/hero-preview.png",
     icon: "/projects/tautanai/logo.svg",
     gallery: [
-      "/projects/tautanai/cover.svg"
+      "/projects/tautanai/hero-preview.png"
     ],
     year: "2026",
     category: "web",
