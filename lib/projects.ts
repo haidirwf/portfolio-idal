@@ -234,10 +234,10 @@ npm run dev
     problemEn: "Public infrastructure data is often fragmented, hard for citizens to read, and rarely verified on the ground—creating risks of cost mark-ups, delays, and regional budget inequality.",
     solutionId: "Membangun aplikasi web GIS dengan Leaflet/OpenStreetMap, mesin deteksi anomali otomatis (biaya, serapan, dan laporan warga), komparasi wilayah berdampingan, modul Citizen Audit, dan panel admin CRUD berbasis Supabase.",
     solutionEn: "Built a GIS web platform with Leaflet/OpenStreetMap, an automated anomaly detection engine (cost, budget gap, and citizen reports), side-by-side regional comparison, a Citizen Audit module, and a Supabase-backed admin CRUD panel.",
-    cover: "/projects/ruangpantau/cover.svg",
+    cover: "/projects/ruangpantau/hero-preview.png",
     icon: "/projects/ruangpantau/logo.svg",
     gallery: [
-      "/projects/ruangpantau/cover.svg"
+      "/projects/ruangpantau/hero-preview.png"
     ],
     year: "2026",
     category: "web",
@@ -253,6 +253,7 @@ npm run dev
     ],
     stack: ["React 19", "Vite 6", "TypeScript", "Tailwind CSS v4", "Leaflet", "Recharts", "Supabase", "Vitest"],
     github: "https://github.com/haidirwf/techcomfest",
+    demo: "https://ruangpantau-techcomfest.vercel.app",
     featured: true,
     tags: ["Web App", "GIS", "Smart Governance", "Competition", "Supabase"],
     deviceType: "router",
