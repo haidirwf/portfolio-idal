@@ -56,10 +56,10 @@ export const PROJECTS: Project[] = [
     problemEn: "Many SMBs lose buyers to slow WhatsApp replies, spend hours on manual admin (checking variants, totals, bank transfers), and lose 8%–15% margins to marketplace commissions.",
     solutionId: "Menyediakan etalase mikro cepat dengan checkout langsung ke WhatsApp (0% fee), agen AI otonom berbasis Gemini Function Calling, Vision OCR untuk verifikasi struk transfer otomatis ke status PAID, dan pengumpul ulasan pasca-pembayaran.",
     solutionEn: "Delivers a fast micro-catalogue with direct 0%-fee WhatsApp checkout, an autonomous Gemini Function Calling AI agent, Vision OCR receipt verification that marks orders PAID, and automated post-payment review collection.",
-    cover: "/projects/tautanai/hero-preview.png",
+    cover: "/projects/tautanai/hero-preview.webp",
     icon: "/projects/tautanai/logo.svg",
     gallery: [
-      "/projects/tautanai/hero-preview.png"
+      "/projects/tautanai/hero-preview.webp"
     ],
     year: "2026",
     category: "web",
@@ -234,10 +234,10 @@ npm run dev
     problemEn: "Public infrastructure data is often fragmented, hard for citizens to read, and rarely verified on the ground—creating risks of cost mark-ups, delays, and regional budget inequality.",
     solutionId: "Membangun aplikasi web GIS dengan Leaflet/OpenStreetMap, mesin deteksi anomali otomatis (biaya, serapan, dan laporan warga), komparasi wilayah berdampingan, modul Citizen Audit, dan panel admin CRUD berbasis Supabase.",
     solutionEn: "Built a GIS web platform with Leaflet/OpenStreetMap, an automated anomaly detection engine (cost, budget gap, and citizen reports), side-by-side regional comparison, a Citizen Audit module, and a Supabase-backed admin CRUD panel.",
-    cover: "/projects/ruangpantau/hero-preview.png",
+    cover: "/projects/ruangpantau/hero-preview.webp",
     icon: "/projects/ruangpantau/logo.svg",
     gallery: [
-      "/projects/ruangpantau/hero-preview.png"
+      "/projects/ruangpantau/hero-preview.webp"
     ],
     year: "2026",
     category: "web",

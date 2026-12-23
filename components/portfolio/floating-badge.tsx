@@ -94,12 +94,23 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
   });
 
   React.useEffect(() => {
+    if (dismissed) return;
     const el = badgeRef.current;
     if (!el) return;
 
     const state = stateRef.current;
-    const badgeWidth = el.offsetWidth || 150;
-    const badgeHeight = el.offsetHeight || 80;
+    let badgeWidth = el.offsetWidth || 150;
+    let badgeHeight = el.offsetHeight || 80;
+    let screenW = window.innerWidth;
+    let screenH = window.innerHeight;
+
+    const onResize = () => {
+      badgeWidth = el.offsetWidth || 150;
+      badgeHeight = el.offsetHeight || 80;
+      screenW = window.innerWidth;
+      screenH = window.innerHeight;
+    };
+    window.addEventListener("resize", onResize, { passive: true });
 
     // Set initial position if not already landed
     if (!state.hasLanded) {
@@ -128,14 +139,20 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
 
     let animId: number;
     let rippleThrottle = 0;
+    let lastBx = "";
+    let lastBy = "";
+    let lastBrot = "";
 
     function loop() {
+      if (document.hidden) {
+        animId = requestAnimationFrame(loop);
+        return;
+      }
+
       state.time += 0.035;
 
-      const currentW = el?.offsetWidth || badgeWidth;
-      const currentH = el?.offsetHeight || badgeHeight;
-      const screenW = window.innerWidth;
-      const screenH = window.innerHeight;
+      const currentW = badgeWidth;
+      const currentH = badgeHeight;
 
       if (!state.isDragging) {
         if (!state.hasLanded) {
@@ -213,11 +230,23 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
         }
       }
 
-      // Apply transform via CSS custom properties to avoid React reconciliation wipeout
+      // Apply transform via CSS custom properties only when values change
       if (el) {
-        el.style.setProperty("--bx", `${state.x.toFixed(1)}px`);
-        el.style.setProperty("--by", `${state.y.toFixed(1)}px`);
-        el.style.setProperty("--brot", `${state.rot.toFixed(1)}deg`);
+        const bx = `${state.x.toFixed(1)}px`;
+        const by = `${state.y.toFixed(1)}px`;
+        const brot = `${state.rot.toFixed(1)}deg`;
+        if (bx !== lastBx) {
+          el.style.setProperty("--bx", bx);
+          lastBx = bx;
+        }
+        if (by !== lastBy) {
+          el.style.setProperty("--by", by);
+          lastBy = by;
+        }
+        if (brot !== lastBrot) {
+          el.style.setProperty("--brot", brot);
+          lastBrot = brot;
+        }
       }
 
       animId = requestAnimationFrame(loop);
@@ -227,8 +256,9 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
 
     return () => {
       cancelAnimationFrame(animId);
+      window.removeEventListener("resize", onResize);
     };
-  }, [config]);
+  }, [config, dismissed]);
 
   // Pointer drag & toss handlers
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
