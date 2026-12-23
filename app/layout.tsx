@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { Figtree, Manrope, Geist_Mono } from "next/font/google";
+import { Figtree, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
 const figtree = Figtree({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -143,14 +137,19 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="id" suppressHydrationWarning className="scroll-smooth" data-scroll-behavior="smooth">
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${figtree.variable} ${geistMono.variable} scroll-smooth`}
+      data-scroll-behavior="smooth"
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${figtree.variable} ${manrope.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground`}>
+      <body className="font-sans antialiased min-h-screen bg-background text-foreground">
         <Providers>{children}</Providers>
       </body>
     </html>

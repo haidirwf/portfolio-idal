@@ -399,7 +399,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
                             return (
                               <div key={pIdx} className="my-3 overflow-x-auto rounded-lg border border-border/50 bg-background/50">
                                 <table className="w-full text-left text-xs font-sans">
-                                  <thead className="bg-muted/50 border-b border-border/50 text-foreground font-semibold font-mono text-[11px]">
+                                  <thead className="bg-muted/50 border-b border-border/50 text-foreground font-semibold font-sans text-xs">
                                     <tr>
                                       {headers.map((h, hIdx) => (
                                         <th key={hIdx} className="p-2.5 sm:px-3 sm:py-2">
@@ -408,7 +408,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
                                       ))}
                                     </tr>
                                   </thead>
-                                  <tbody className="divide-y divide-border/30 font-mono text-[11px]">
+                                  <tbody className={cn("divide-y divide-border/30", isWebProject ? "font-sans text-xs" : "font-mono text-[11px]")}>
                                     {rows.map((row, rIdx) => (
                                       <tr key={rIdx} className="hover:bg-muted/20 transition-colors">
                                         {row.map((cell, cIdx) => (
