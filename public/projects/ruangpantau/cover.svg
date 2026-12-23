@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#grid)" opacity="0.5"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Minimal top bar -->
+  <rect x="64" y="48" width="1152" height="56" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="98" cy="76" r="14" fill="#2563EB"/>
+  <path d="M98 67a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6Z" fill="#FFFFFF"/>
+  <circle cx="98" cy="73" r="2.2" fill="#2563EB"/>
+  <text x="124" y="82" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0B1C30">RuangPantau</text>
+  <rect x="1032" y="62" width="160" height="28" rx="8" fill="#EEF0FF" stroke="#2563EB" stroke-opacity="0.25"/>
+  <text x="1112" y="81" text-anchor="middle" font-family="monospace" font-size="12" font-weight="600" fill="#2563EB">TECHCOMFEST 2027</text>
+
+  <!-- Hero text card -->
+  <text x="80" y="185" font-family="Inter, system-ui, sans-serif" font-size="48" font-weight="800" fill="#0B1C30" letter-spacing="-1">RuangPantau</text>
+  <text x="80" y="228" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="500" fill="#505F76">Sistem Akuntabilitas &amp; Komparasi Spasial Infrastruktur Publik</text>
+  <text x="80" y="264" font-family="monospace" font-size="14" fill="#64748B">28 wilayah  ·  171 proyek  ·  Citizen Audit  ·  GIS Leaflet</text>
+
+  <!-- Summary KPI cards -->
+  <rect x="80" y="310" width="272" height="128" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="104" y="346" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#64748B">Status Sesuai Jadwal</text>
+  <text x="104" y="394" font-family="monospace" font-size="36" font-weight="700" fill="#0D9488">Normal</text>
+  <rect x="104" y="410" width="140" height="6" rx="3" fill="#0D9488" opacity="0.25"/>
+  <rect x="104" y="410" width="108" height="6" rx="3" fill="#0D9488"/>
+
+  <rect x="376" y="310" width="272" height="128" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="400" y="346" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#64748B">Peringatan Progres</text>
+  <text x="400" y="394" font-family="monospace" font-size="36" font-weight="700" fill="#D97706">Overdue</text>
+  <rect x="400" y="410" width="140" height="6" rx="3" fill="#F59E0B" opacity="0.25"/>
+  <rect x="400" y="410" width="84" height="6" rx="3" fill="#F59E0B"/>
+
+  <rect x="672" y="310" width="272" height="128" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="696" y="346" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#64748B">Deteksi Otomatis</text>
+  <text x="696" y="394" font-family="monospace" font-size="36" font-weight="700" fill="#BA1A1A">Anomali</text>
+  <rect x="696" y="410" width="140" height="6" rx="3" fill="#BA1A1A" opacity="0.2"/>
+  <rect x="696" y="410" width="118" height="6" rx="3" fill="#BA1A1A"/>
+
+  <!-- Bottom abstract map panel -->
+  <rect x="80" y="468" width="1120" height="196" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="104" y="492" width="1072" height="148" rx="10" fill="#F1F5F9"/>
+  <path d="M180 580 Q320 510 470 560 T760 540 T1060 570" stroke="#CBD5E1" stroke-width="4" fill="none"/>
+  <path d="M240 520 Q420 600 620 525 T980 585" stroke="#CBD5E1" stroke-width="2.5" fill="none"/>
+  <!-- Map pins -->
+  <circle cx="290" cy="548" r="10" fill="#0D9488"/>
+  <circle cx="290" cy="548" r="18" fill="#0D9488" opacity="0.2"/>
+  <circle cx="490" cy="558" r="10" fill="#2563EB"/>
+  <circle cx="490" cy="558" r="18" fill="#2563EB" opacity="0.2"/>
+  <circle cx="670" cy="542" r="10" fill="#BA1A1A"/>
+  <circle cx="670" cy="542" r="18" fill="#BA1A1A" opacity="0.2"/>
+  <circle cx="840" cy="550" r="10" fill="#F59E0B"/>
+  <circle cx="840" cy="550" r="18" fill="#F59E0B" opacity="0.2"/>
+  <circle cx="1010" cy="566" r="10" fill="#0D9488"/>
+  <circle cx="1010" cy="566" r="18" fill="#0D9488" opacity="0.2"/>
+  <text x="1140" y="618" text-anchor="end" font-family="monospace" font-size="12" fill="#64748B">Preview Placeholder — Replace with live screenshot</text>
+</svg>

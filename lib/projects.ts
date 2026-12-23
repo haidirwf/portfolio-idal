@@ -46,6 +46,200 @@ export interface Project extends ProjectSummary {
 
 export const PROJECTS: Project[] = [
   {
+    title: "RuangPantau — Sistem Akuntabilitas Infrastruktur Publik",
+    slug: "ruangpantau-techcomfest",
+    descriptionId: "Aplikasi web berbasis GIS untuk memetakan 171 proyek infrastruktur publik di 28 wilayah Pulau Jawa, membandingkan efisiensi anggaran antarwilayah, mendeteksi anomali biaya/progres secara otomatis, dan membuka verifikasi lapangan oleh warga (Citizen Audit). Proyek lomba TECHCOMFEST 2027.",
+    descriptionEn: "GIS-based web application mapping 171 public infrastructure projects across 28 regions in Java, comparing budget efficiency side-by-side, detecting cost/progress anomalies automatically, and enabling field verification via Citizen Audit. Built for TECHCOMFEST 2027.",
+    overviewId: "RuangPantau memetakan proyek infrastruktur publik secara spasial, membandingkan efisiensi anggaran antarwilayah, dan membuka ruang laporan warga berbasis bukti foto agar pengawasan anggaran publik lebih transparan.",
+    overviewEn: "RuangPantau maps public infrastructure projects spatially, compares regional budget efficiency side-by-side, and enables photo-backed citizen reporting for more transparent public budget oversight.",
+    problemId: "Data proyek infrastruktur publik sering tersebar, sulit dibaca warga, dan minim pengawasan lapangan sehingga memicu potensi mark-up biaya, keterlambatan, dan ketimpangan anggaran antarwilayah.",
+    problemEn: "Public infrastructure data is often fragmented, hard for citizens to read, and rarely verified on the ground—creating risks of cost mark-ups, delays, and regional budget inequality.",
+    solutionId: "Membangun aplikasi web GIS dengan Leaflet/OpenStreetMap, mesin deteksi anomali otomatis (biaya, serapan, dan laporan warga), komparasi wilayah berdampingan, modul Citizen Audit, dan panel admin CRUD berbasis Supabase.",
+    solutionEn: "Built a GIS web platform with Leaflet/OpenStreetMap, an automated anomaly detection engine (cost, budget gap, and citizen reports), side-by-side regional comparison, a Citizen Audit module, and a Supabase-backed admin CRUD panel.",
+    cover: "/projects/ruangpantau/cover.svg",
+    icon: "/projects/ruangpantau/logo.svg",
+    gallery: [
+      "/projects/ruangpantau/cover.svg"
+    ],
+    year: "2026",
+    category: "web",
+    badges: [
+      { label: "version 1.0.0", color: "bg-[#2563EB]/10 text-[#2563EB] border-[#2563EB]/30" },
+      { label: "TECHCOMFEST 2027", color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30" },
+      { label: "React 19", color: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30" },
+      { label: "Vite 6.2", color: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/30" },
+      { label: "TypeScript 5.7", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30" },
+      { label: "Tailwind CSS v4", color: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30" },
+      { label: "Leaflet GIS", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" },
+      { label: "Supabase", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" },
+    ],
+    stack: ["React 19", "Vite 6", "TypeScript", "Tailwind CSS v4", "Leaflet", "Recharts", "Supabase", "Vitest"],
+    github: "https://github.com/haidirwf/techcomfest",
+    featured: true,
+    tags: ["Web App", "GIS", "Smart Governance", "Competition", "Supabase"],
+    deviceType: "router",
+    articleContentId: `
+### 1. Latar Belakang & Tujuan
+
+**RuangPantau** adalah aplikasi web berbasis GIS untuk memetakan proyek infrastruktur publik, membandingkan efisiensi anggaran antarwilayah secara berdampingan, mendeteksi anomali biaya dan progres secara otomatis, serta membuka ruang verifikasi lapangan oleh masyarakat (*Citizen Audit*).
+
+Proyek ini dibuat untuk **Web Application Competition TECHCOMFEST 2027** — Sub-Tema 1: *Smart Governance & Public Service* (SDG 16: *Peace, Justice, and Strong Institutions*).
+
+* **Transparansi Spasial:** Semua proyek ditampilkan di peta interaktif agar mudah dipantau berdasarkan wilayah, kategori, dan status.
+* **Perbandingan Berbasis Data:** Membandingkan efisiensi anggaran dan ketepatan waktu antarwilayah secara berdampingan (*side-by-side*).
+* **Pengawasan Warga (*Citizen Audit*):** Membuka ruang laporan verifikasi lapangan lengkap dengan bukti foto dan moderasi admin.
+
+---
+
+### 2. Fitur Utama
+
+* **Landing Page & Simulator Anomali (\`/\`):** Ringkasan platform dan simulator interaktif untuk menguji ambang batas deteksi anomali secara *real-time*.
+* **Peta Infrastruktur Interaktif (\`/peta\`):** Peta Leaflet/OpenStreetMap mencakup 28 wilayah dan 171 proyek di Pulau Jawa, filter tersinkron URL, fitur **Lokasi Saya** (*Geolocation*), mode Daftar, dan Ekspor CSV.
+* **Komparasi Spasial Wilayah (\`/compare\`):** Perbandingan dua wilayah berdampingan (total anggaran, ketepatan waktu, biaya jalan per km, proyek anomali, grafik alokasi & gap progres), lengkap dengan ekspor CSV dan salin tautan.
+* **Detail Proyek & Citizen Audit (\`/project/:id\`):** Informasi kontrak lengkap, *Banner Peringatan Anomali* otomatis, grafik realisasi, serta form laporan warga dengan unggah foto bukti lapangan dan lightbox.
+* **Panel Admin CRUD (\`/admin\`):** Autentikasi admin, CRUD proyek dengan pemilih koordinat peta interaktif, dan moderasi laporan warga.
+* **Command Palette (\`Ctrl+K\` / \`Cmd+K\`):** Pencarian cepat proyek, wilayah, dan navigasi halaman.
+
+---
+
+### 3. Logika Deteksi Anomali Otomatis
+
+Sebuah proyek otomatis ditandai berstatus **Anomali** apabila memenuhi minimal satu kondisi berikut:
+
+1. **Anomali Biaya (*Mark-up*):** Biaya per satuan proyek > \`125%\` dari rata-rata proyek dengan kategori dan satuan yang sama.
+2. **Anomali Serapan (Gap):** \`Serapan Anggaran (%) - Progres Fisik (%) >= 20%\`.
+3. **Anomali Warga:** Total laporan *Citizen Audit* \`>= 3\` dan lebih dari \`60%\` memilih *Tidak Sesuai*.
+
+---
+
+### 4. Standar Desain UI/UX
+
+| Unsur Desain | Penerapan & Standar Nilai |
+| :--- | :--- |
+| **Primary / CTA** | Royal Blue (#2563EB, container #EEF0FF) |
+| **Status Normal / Selesai** | Teal Status (#0D9488, container #B3FFF3) |
+| **Status Terlambat (*Overdue*)** | Amber Due (#F59E0B / #855300, container #FFEEDE) |
+| **Status Anomali** | Error Red (#BA1A1A) |
+| **Surface & Netral** | Canvas #F8FAFC, Card #FFFFFF, Border #E2E8F0 |
+| **Tipografi** | Mulish (judul), Instrument Sans (UI/isi), Spline Sans Mono (angka) |
+| **Grid & Radius** | Ritme 4pt/8pt, sudut 6px–16px, bayangan ambient lembut |
+
+---
+
+### 5. Peta Rute & Navigasi Aplikasi
+
+| Rute URL | Akses | Deskripsi & Fungsi |
+| :--- | :--- | :--- |
+| **/** | Publik | Landing page & simulator anomali interaktif |
+| **/peta** | Publik | Peta infrastruktur GIS Leaflet, filter URL, ekspor CSV |
+| **/compare** | Publik | Komparasi spasial dua wilayah berdampingan |
+| **/project/:id** | Publik | Detail proyek, banner anomali, & Citizen Audit |
+| **/admin** | Terotentikasi | Panel admin CRUD proyek & moderasi laporan warga |
+
+---
+
+### 6. Teknologi & Menjalankan Secara Lokal
+
+* **Core:** React 19 + Vite 6.2 + TypeScript 5.7 + Tailwind CSS v4
+* **GIS & Visualisasi:** Leaflet, react-leaflet, Recharts, Lucide React
+* **Backend & Testing:** Supabase (PostgreSQL, Auth, Storage, RLS) dengan fallback \`localStorage\`, serta Vitest
+
+\`\`\`bash
+git clone https://github.com/haidirwf/techcomfest.git
+cd techcomfest
+npm install
+npm run dev
+\`\`\`
+
+---
+
+### 7. Akun Demo Admin & Dokumentasi
+
+* **Admin Panel (\`/admin\`):** \`admin@semarangkota.go.id\` / \`siswa123\`
+* **Mode Demo Lokal:** Otomatis aktif bila variabel environment Supabase tidak diisi.
+`,
+    articleContentEn: `
+### 1. Background & Purpose
+
+**RuangPantau** is a GIS-based web application designed to map public infrastructure projects, compare regional budget efficiency side-by-side, detect cost and progress anomalies automatically, and enable citizen field verification (*Citizen Audit*).
+
+Built for **TECHCOMFEST 2027 Web Application Competition** — Sub-Theme 1: *Smart Governance & Public Service* (SDG 16: *Peace, Justice, and Strong Institutions*).
+
+* **Spatial Transparency:** Displays projects on an interactive map filterable by region, category, and status.
+* **Data-Driven Comparison:** Compares budget efficiency and on-time completion between two regions side-by-side.
+* **Citizen Oversight (*Citizen Audit*):** Lets citizens submit photo-backed field reports reviewed by admins.
+
+---
+
+### 2. Core Features
+
+* **Landing Page & Anomaly Simulator (\`/\`):** Overview and interactive simulator to test anomaly thresholds in real time.
+* **Interactive Infrastructure Map (\`/peta\`):** Leaflet/OpenStreetMap GIS covering 28 regions and 171 projects across Java, URL-synced filters, **My Location** geolocation, list mode, and CSV export.
+* **Regional Spatial Comparison (\`/compare\`):** Side-by-side metrics (total budget, on-time ratio, road cost per km, anomaly count, allocation & progress-gap charts) with CSV export and link sharing.
+* **Project Detail & Citizen Audit (\`/project/:id\`):** Full contract details, automatic anomaly warning banner, realization chart, and photo-upload field audit form with lightbox.
+* **Admin CRUD Panel (\`/admin\`):** Authenticated admin dashboard, interactive map coordinate picker for project CRUD, and audit moderation.
+* **Command Palette (\`Ctrl+K\` / \`Cmd+K\`):** Fast search across projects, regions, and routes.
+
+---
+
+### 3. Automated Anomaly Detection Logic
+
+A project is automatically flagged as **Anomaly** when it meets at least one of these three conditions:
+
+1. **Cost Anomaly (*Mark-up*):** Unit cost exceeds \`125%\` of the average for the same category and unit.
+2. **Budget Absorption Gap:** \`Budget Absorbed (%) - Physical Progress (%) >= 20%\`.
+3. **Citizen Anomaly:** Total *Citizen Audit* reports \`>= 3\` with more than \`60%\` marked *Mismatch*.
+
+---
+
+### 4. UI/UX Design Standards
+
+| Design Element | Standard & Value |
+| :--- | :--- |
+| **Primary / CTA** | Royal Blue (#2563EB, container #EEF0FF) |
+| **On Track / Completed** | Teal Status (#0D9488, container #B3FFF3) |
+| **Overdue Warning** | Amber Due (#F59E0B / #855300, container #FFEEDE) |
+| **Anomaly Alert** | Error Red (#BA1A1A) |
+| **Surface & Neutral** | Canvas #F8FAFC, Card #FFFFFF, Border #E2E8F0 |
+| **Typography** | Mulish (headings), Instrument Sans (UI/body), Spline Sans Mono (numbers) |
+| **Grid & Radius** | 4pt/8pt rhythm, 6px–16px radius, soft ambient shadows |
+
+---
+
+### 5. Application Route Map
+
+| Route URL | Access | Description & Purpose |
+| :--- | :--- | :--- |
+| **/** | Public | Landing page & interactive anomaly simulator |
+| **/peta** | Public | Interactive Leaflet GIS map, URL filters, CSV export |
+| **/compare** | Public | Side-by-side spatial comparison of two regions |
+| **/project/:id** | Public | Project detail, anomaly banner, & Citizen Audit |
+| **/admin** | Authenticated | Admin panel for project CRUD & audit moderation |
+
+---
+
+### 6. Tech Stack & Local Setup
+
+* **Core:** React 19 + Vite 6.2 + TypeScript 5.7 + Tailwind CSS v4
+* **GIS & Charts:** Leaflet, react-leaflet, Recharts, Lucide React
+* **Backend & Testing:** Supabase (PostgreSQL, Auth, Storage, RLS) with \`localStorage\` demo fallback, and Vitest
+
+\`\`\`bash
+git clone https://github.com/haidirwf/techcomfest.git
+cd techcomfest
+npm install
+npm run dev
+\`\`\`
+
+---
+
+### 7. Demo Admin Credentials & Notes
+
+* **Admin Panel (\`/admin\`):** \`admin@semarangkota.go.id\` / \`siswa123\`
+* **Local Demo Mode:** Automatically activates when Supabase environment variables are omitted.
+`
+  },
+  {
     title: "ITQAN — Sistem Mutaba'ah Tahfidz Terpadu",
     slug: "itqan-sistem-mutabaah-tahfidz-terpadu",
     descriptionId: "Platform mutaba'ah & evaluasi tahfidz terpadu berbasis website untuk pesantren dan sekolah Islam. Mencatat setoran santri dalam < 15 detik, kalkulasi target 30 Juz berbasis baris mushaf Madinah, multi-halaqoh, rapor A4, dan laporan otomatis ke WhatsApp wali santri.",
