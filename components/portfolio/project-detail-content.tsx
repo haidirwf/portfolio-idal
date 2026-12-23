@@ -20,7 +20,7 @@ import {
   Copy,
   Check,
   FileDown,
-  Github,
+  Code2,
   BookOpen
 } from "lucide-react";
 
@@ -148,7 +148,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
                 "h-8 font-mono text-xs gap-1.5 rounded-lg bg-background border-border/80 px-3"
               )}
             >
-              <Github className="size-3.5" />
+              <Code2 className="size-3.5" />
               <span>GitHub Repository</span>
             </a>
           )}
