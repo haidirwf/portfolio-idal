@@ -68,9 +68,16 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
               className="size-full object-contain"
             />
           </div>
-          <h1 className="text-2xl sm:text-4xl font-bold font-sans tracking-tight">
-            {project.title}
-          </h1>
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <h1 className="text-2xl sm:text-4xl font-bold font-sans tracking-tight">
+              {project.title}
+            </h1>
+            {(project.subtitleId || project.subtitleEn) && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary/70 border border-border/60 font-mono text-xs text-muted-foreground">
+                {t(project.subtitleId || "", project.subtitleEn || "")}
+              </span>
+            )}
+          </div>
         </div>
 
         <p className="text-sm sm:text-base text-muted-foreground font-sans max-w-2xl leading-relaxed">

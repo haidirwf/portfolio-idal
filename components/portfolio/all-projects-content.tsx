@@ -186,6 +186,11 @@ export function AllProjectsContent() {
                     >
                       {p.title}
                     </Link>
+                    {(p.subtitleId || p.subtitleEn) && (
+                      <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-secondary/70 border border-border/60 font-mono text-[10px] text-muted-foreground shrink-0">
+                        {t(p.subtitleId || "", p.subtitleEn || "")}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-3 text-xs text-muted-foreground font-mono">
