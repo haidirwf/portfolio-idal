@@ -46,6 +46,184 @@ export interface Project extends ProjectSummary {
 
 export const PROJECTS: Project[] = [
   {
+    title: "tautanAI — AI-Powered WhatsApp Commerce",
+    slug: "tautan-ai",
+    descriptionId: "Platform link-in-bio micro-commerce multi-tenant dengan 0% biaya transaksi, dashboard finansial merchant, dan Autonomous WhatsApp AI Copilot (24/7) bertenaga Google Gemini & Fonnte untuk tanya-jawab stok, draf pesanan, dan verifikasi struk transfer via Vision OCR.",
+    descriptionEn: "Multi-tenant link-in-bio micro-commerce platform with 0% transaction fees, a fintech-style merchant dashboard, and a 24/7 Autonomous WhatsApp AI Copilot powered by Google Gemini & Fonnte for stock Q&A, order drafting, and Vision OCR payment receipt verification.",
+    overviewId: "tautanAI menggabungkan profil link-in-bio, etalase mikro instan (micro-catalogue) 0% komisi, dashboard finansial merchant, serta agen AI WhatsApp 24/7 yang melayani pelanggan dan memverifikasi bukti transfer secara otomatis untuk UMKM Indonesia.",
+    overviewEn: "tautanAI combines link-in-bio storefronts, instant 0%-commission micro-catalogues, a fintech-style merchant dashboard, and a 24/7 WhatsApp AI agent that handles customer inquiries and verifies payment receipts automatically for Indonesian SMBs.",
+    problemId: "Banyak UMKM kehilangan pembeli karena respons WhatsApp lambat, habis waktu untuk admin manual (cek varian, total, mutasi), dan tergerus komisi marketplace 8%–15% per transaksi.",
+    problemEn: "Many SMBs lose buyers to slow WhatsApp replies, spend hours on manual admin (checking variants, totals, bank transfers), and lose 8%–15% margins to marketplace commissions.",
+    solutionId: "Menyediakan etalase mikro cepat dengan checkout langsung ke WhatsApp (0% fee), agen AI otonom berbasis Gemini Function Calling, Vision OCR untuk verifikasi struk transfer otomatis ke status PAID, dan pengumpul ulasan pasca-pembayaran.",
+    solutionEn: "Delivers a fast micro-catalogue with direct 0%-fee WhatsApp checkout, an autonomous Gemini Function Calling AI agent, Vision OCR receipt verification that marks orders PAID, and automated post-payment review collection.",
+    cover: "/projects/tautanai/cover.svg",
+    icon: "/projects/tautanai/logo.svg",
+    gallery: [
+      "/projects/tautanai/cover.svg"
+    ],
+    year: "2026",
+    category: "web",
+    badges: [
+      { label: "Bali DigiFest 2026", color: "bg-[#FF6B35]/10 text-[#C2410C] dark:text-[#FB923C] border-[#FF6B35]/30" },
+      { label: "version 1.0.0", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30" },
+      { label: "MIT License", color: "bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/30" },
+      { label: "React 19", color: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30" },
+      { label: "Vite 6.1", color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30" },
+      { label: "TypeScript 5.7", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30" },
+      { label: "Gemini AI", color: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/30" },
+      { label: "Fonnte WA", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" },
+      { label: "Supabase", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" },
+    ],
+    stack: ["React 19", "Vite 6", "TypeScript", "Tailwind CSS", "Zustand", "Motion", "GSAP", "Google Gemini AI", "Fonnte", "Supabase"],
+    github: "https://github.com/haidirwf/TautanAI",
+    demo: "https://tautan-ai.vercel.app/",
+    featured: true,
+    tags: ["AI Web App", "WhatsApp Bot", "E-Commerce", "Competition", "Supabase"],
+    deviceType: "router",
+    articleContentId: `
+### 1. Deskripsi & Latar Belakang
+
+**tautanAI** adalah platform *link-in-bio micro-commerce* multi-tenant yang dirancang khusus untuk UMKM, pedagang mandiri, dan wirausaha lokal (khususnya ekonomi kreatif Bali) dalam kompetisi **Bali DigiFest 2026 — AI Web Innovation Challenge**.
+
+* **Drop-off Respons Lambat:** Pesan WhatsApp yang terlambat dibalas membuat calon pembeli pindah ke kompetitor.
+* **Beban Admin Manual:** Jam kerja habis untuk menjawab pertanyaan varian berulang, menghitung total belanja, dan mencocokkan foto struk transfer.
+* **Komisi Marketplace Tinggi:** Marketplace konvensional memotong 8%–15% per transaksi, sedangkan tautanAI **0% biaya transaksi platform**.
+
+---
+
+### 2. Fitur Utama
+
+* **Etalase Mikro Instan (\`/:slug\`):** Halaman toko *mobile-first* dengan filter kategori, varian bertingkat, dan drawer keranjang interaktif.
+* **Direct WhatsApp Checkout (0% Fee):** Keranjang otomatis dikonversi menjadi pesan WhatsApp terstruktur langsung ke penjual.
+* **Autonomous WhatsApp AI Sales Agent:** Asisten 24/7 bertenaga Google Gemini (\`gemini-3.1-flash-lite\`) yang mengecek stok, merekomendasikan produk, dan menerbitkan draf pesanan (\`create_order_draft\`).
+* **Multimodal Vision OCR Bukti Transfer:** Pembeli kirim foto struk transfer/QRIS di WhatsApp; AI membaca bank, pengirim, dan nominal lalu mengubah status pesanan menjadi \`PAID\`.
+* **Pengumpul Ulasan Otomatis:** Pasca-pembayaran, AI meminta rating 1–5 bintang di WhatsApp dan menyimpannya ke database.
+* **Smart Multi-Store Routing:** Satu nomor WhatsApp melayani banyak toko lewat deteksi kode pesanan (\`#ORD-...\`), nama produk, atau riwayat transaksi.
+* **Fintech Merchant Dashboard (\`/dashboard\`):** Omzet riil, *pending pipeline*, AOV, *conversion rate*, dan grafik tren transaksi.
+* **Manajemen Pesanan, Katalog AI Context & Persona:** Kontrol siklus pesanan (\`PENDING_WA\` → \`COMPLETED\`), catatan konteks produk khusus AI, serta kustomisasi persona bahasa toko.
+
+---
+
+### 3. Implementasi AI & Alur Arsitektur
+
+AI berjalan secara otonom lewat **Google Gemini REST v1beta Function Calling Loop** dengan 5 tool eksekusi database Supabase:
+
+* \`check_stock\` — Cek stok varian barang secara langsung.
+* \`create_order_draft\` — Menerbitkan nota pesanan resmi (\`PENDING_WA\`).
+* \`confirm_buyer_payment\` — Verifikasi struk transfer via Vision OCR ke status \`PAID\`.
+* \`update_order_status\` — Memperbarui status pesanan.
+* \`submit_customer_review\` — Menyimpan rating & ulasan pelanggan.
+
+\`\`\`text
+Pembeli di WhatsApp -> Fonnte Gateway -> /api/whatsapp (Vercel Serverless)
+  -> Dedup Guard & Multi-Store Routing -> Google Gemini (Vision OCR + Function Calling)
+  -> Supabase PostgreSQL -> Balasan Instan ke WhatsApp & Sync Dashboard
+\`\`\`
+
+---
+
+### 4. Teknologi & Keamanan
+
+* **Frontend:** React 19, Vite 6, TypeScript 5.7, Tailwind CSS v3.4, Zustand, Motion, GSAP 3
+* **AI & Gateway:** Google Gemini API (\`gemini-3.1-flash-lite\`) & Fonnte WhatsApp Gateway
+* **Backend:** Supabase (PostgreSQL, Auth, Storage, RLS) + Vercel Serverless Functions (\`api/whatsapp.ts\`)
+* **Resilience:** Dual-layer webhook deduplication (15 menit), in-flight lock (45 detik), group isolation anti-looping, dan jaminan HTTP 200 acknowledgment.
+
+---
+
+### 5. Instalasi & Menjalankan Lokal
+
+\`\`\`bash
+git clone https://github.com/haidirwf/TautanAI.git
+cd TautanAI
+npm install
+cp .env.example .env
+npm run dev
+\`\`\`
+
+---
+
+### 6. Demo, Tim & Lisensi
+
+* **Live Website:** https://tautan-ai.vercel.app/
+* **Etalase Demo:** https://tautan-ai.vercel.app/demo
+* **Akun Demo:** \`demo@tautan.site\` / \`demo123456password\`
+* **Tim (Bali DigiFest 2026 — SMK IDN Solo):** Muhammad Haidar Rauf Prayogo (Fullstack & AI Engineering) & Faiz Faishal Nugroho (Frontend & UI/UX).
+* **Lisensi:** MIT License.
+`,
+    articleContentEn: `
+### 1. Description & Background
+
+**tautanAI** is a multi-tenant *link-in-bio micro-commerce* platform built for Indonesian SMBs, independent merchants, and local creators (focused on Bali's creative economy) for **Bali DigiFest 2026 — AI Web Innovation Challenge**.
+
+* **Slow Reply Drop-off:** Delayed WhatsApp replies drive buyers straight to competitors.
+* **Heavy Manual Admin:** Hours lost daily answering repetitive variant questions, calculating totals, and matching transfer receipts.
+* **Marketplace Fees:** Traditional marketplaces charge 8%–15% per order, whereas tautanAI runs with **0% platform transaction fees**.
+
+---
+
+### 2. Key Features
+
+* **Instant Micro-Catalogue (\`/:slug\`):** Mobile-first public storefront with category filters, multi-tier variants, and interactive cart drawer.
+* **Direct WhatsApp Checkout (0% Fee):** Turns the shopping cart into a structured WhatsApp message straight to the seller.
+* **Autonomous WhatsApp AI Sales Agent:** 24/7 Google Gemini (\`gemini-3.1-flash-lite\`) assistant that checks stock, recommends items, and creates order drafts (\`create_order_draft\`).
+* **Multimodal Vision OCR Payment Verification:** Buyers send a receipt photo on WhatsApp; AI extracts bank, sender, and amount, then automatically marks the order \`PAID\`.
+* **Automated Review Collector:** After payment verification, AI asks for a 1–5 star rating on WhatsApp and logs it directly to the database.
+* **Smart Multi-Store Routing:** Routes one WhatsApp number across multiple stores via order code (\`#ORD-...\`), product name, or buyer history.
+* **Fintech Merchant Dashboard (\`/dashboard\`):** Settled revenue, pending pipeline, AOV, conversion rate, and visual trend charts.
+* **Order Lifecycle, AI Context Notes & Personas:** Track orders (\`PENDING_WA\` → \`COMPLETED\`), inject per-product knowledge notes, and tune the AI's tone.
+
+---
+
+### 3. AI Implementation & Architecture
+
+Powered by **Google Gemini REST v1beta Function Calling Loop** with 5 Supabase-backed tools:
+
+* \`check_stock\` — Live variant inventory checks.
+* \`create_order_draft\` — Creates official order drafts (\`PENDING_WA\`).
+* \`confirm_buyer_payment\` — Verifies receipts via Vision OCR and marks \`PAID\`.
+* \`update_order_status\` — Updates order lifecycle state.
+* \`submit_customer_review\` — Logs customer ratings and reviews.
+
+\`\`\`text
+Buyer on WhatsApp -> Fonnte Gateway -> /api/whatsapp (Vercel Serverless)
+  -> Dedup Guard & Multi-Store Routing -> Google Gemini (Vision OCR + Function Calling)
+  -> Supabase PostgreSQL -> Instant WhatsApp Reply & Real-Time Dashboard Sync
+\`\`\`
+
+---
+
+### 4. Tech Stack & Security
+
+* **Frontend:** React 19, Vite 6, TypeScript 5.7, Tailwind CSS v3.4, Zustand, Motion, GSAP 3
+* **AI & Gateway:** Google Gemini API (\`gemini-3.1-flash-lite\`) & Fonnte WhatsApp Gateway
+* **Backend:** Supabase (PostgreSQL, Auth, Storage, RLS) + Vercel Serverless Functions (\`api/whatsapp.ts\`)
+* **Resilience:** Dual-layer webhook deduplication (15 min), in-flight lock (45s), group isolation anti-looping, and guaranteed HTTP 200 acknowledgment.
+
+---
+
+### 5. Local Setup
+
+\`\`\`bash
+git clone https://github.com/haidirwf/TautanAI.git
+cd TautanAI
+npm install
+cp .env.example .env
+npm run dev
+\`\`\`
+
+---
+
+### 6. Demo, Team & License
+
+* **Live Website:** https://tautan-ai.vercel.app/
+* **Demo Storefront:** https://tautan-ai.vercel.app/demo
+* **Demo Account:** \`demo@tautan.site\` / \`demo123456password\`
+* **Team (Bali DigiFest 2026 — SMK IDN Solo):** Muhammad Haidar Rauf Prayogo (Fullstack & AI Engineering) & Faiz Faishal Nugroho (Frontend & UI/UX).
+* **License:** MIT License.
+`
+  },
+  {
     title: "RuangPantau — Sistem Akuntabilitas Infrastruktur Publik",
     slug: "ruangpantau-techcomfest",
     descriptionId: "Aplikasi web berbasis GIS untuk memetakan 171 proyek infrastruktur publik di 28 wilayah Pulau Jawa, membandingkan efisiensi anggaran antarwilayah, mendeteksi anomali biaya/progres secara otomatis, dan membuka verifikasi lapangan oleh warga (Citizen Audit). Proyek lomba TECHCOMFEST 2027.",
