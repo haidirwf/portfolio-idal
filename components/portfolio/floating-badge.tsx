@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { X } from "lucide-react";
 
 interface FloatingItemConfig {
   id: string;
@@ -71,6 +72,7 @@ export const FloatingBadge = React.memo(function FloatingBadge() {
 
 function FloatingItem({ config }: { config: FloatingItemConfig }) {
   const badgeRef = React.useRef<HTMLDivElement | null>(null);
+  const [dismissed, setDismissed] = React.useState(false);
 
   // Position & Physics state stored in refs for 60fps performance without React state re-renders
   const stateRef = React.useRef({
@@ -325,6 +327,8 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
     );
   }
 
+  if (dismissed) return null;
+
   return (
     <div
       ref={badgeRef}
@@ -337,13 +341,26 @@ function FloatingItem({ config }: { config: FloatingItemConfig }) {
       tabIndex={0}
       aria-label={`Interactive floating ${config.alt} sticker`}
       data-interactive="true"
-      className="fixed top-0 left-0 z-30 select-none cursor-grab active:cursor-grabbing will-change-transform touch-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
+      className="group fixed top-0 left-0 z-30 select-none cursor-grab active:cursor-grabbing will-change-transform touch-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
       style={{
         width: config.widthStyle,
         height: "auto",
         transform: `translate3d(var(--bx, 0px), var(--by, ${config.initialY}px), 0) rotate(var(--brot, 0deg))`,
       }}
     >
+      <button
+        type="button"
+        aria-label={`Close ${config.alt}`}
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          setDismissed(true);
+        }}
+        className="absolute -top-2 -right-2 z-40 grid place-items-center size-5 rounded-full bg-background/95 border border-border text-muted-foreground hover:text-foreground hover:bg-secondary shadow-sm opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 cursor-pointer"
+      >
+        <X className="size-3" />
+      </button>
       <div className={`relative w-full ${config.aspectClass}`}>
         <Image
           src={config.src}
