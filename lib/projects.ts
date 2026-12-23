@@ -46,7 +46,7 @@ export interface Project extends ProjectSummary {
 
 export const PROJECTS: Project[] = [
   {
-    title: "tautanAI — AI-Powered WhatsApp Commerce",
+    title: "tautanAI",
     slug: "tautan-ai",
     descriptionId: "Platform link-in-bio micro-commerce multi-tenant dengan 0% biaya transaksi, dashboard finansial merchant, dan Autonomous WhatsApp AI Copilot (24/7) bertenaga Google Gemini & Fonnte untuk tanya-jawab stok, draf pesanan, dan verifikasi struk transfer via Vision OCR.",
     descriptionEn: "Multi-tenant link-in-bio micro-commerce platform with 0% transaction fees, a fintech-style merchant dashboard, and a 24/7 Autonomous WhatsApp AI Copilot powered by Google Gemini & Fonnte for stock Q&A, order drafting, and Vision OCR payment receipt verification.",
@@ -224,7 +224,7 @@ npm run dev
 `
   },
   {
-    title: "RuangPantau — Sistem Akuntabilitas Infrastruktur Publik",
+    title: "RuangPantau",
     slug: "ruangpantau-techcomfest",
     descriptionId: "Aplikasi web berbasis GIS untuk memetakan 171 proyek infrastruktur publik di 28 wilayah Pulau Jawa, membandingkan efisiensi anggaran antarwilayah, mendeteksi anomali biaya/progres secara otomatis, dan membuka verifikasi lapangan oleh warga (Citizen Audit). Proyek lomba TECHCOMFEST 2027.",
     descriptionEn: "GIS-based web application mapping 171 public infrastructure projects across 28 regions in Java, comparing budget efficiency side-by-side, detecting cost/progress anomalies automatically, and enabling field verification via Citizen Audit. Built for TECHCOMFEST 2027.",
@@ -419,7 +419,7 @@ npm run dev
 `
   },
   {
-    title: "ITQAN — Sistem Mutaba'ah Tahfidz Terpadu",
+    title: "ITQAN",
     slug: "itqan-sistem-mutabaah-tahfidz-terpadu",
     descriptionId: "Platform mutaba'ah & evaluasi tahfidz terpadu berbasis website untuk pesantren dan sekolah Islam. Mencatat setoran santri dalam < 15 detik, kalkulasi target 30 Juz berbasis baris mushaf Madinah, multi-halaqoh, rapor A4, dan laporan otomatis ke WhatsApp wali santri.",
     descriptionEn: "Integrated tahfidz memorization tracking & evaluation web platform for Islamic boarding schools. Features < 15-second fast talaqqi logging, 30-Juz pacing based on Madinah mushaf lines, multi-halaqoh management, A4 PDF reports, and direct WhatsApp guardian updates.",
