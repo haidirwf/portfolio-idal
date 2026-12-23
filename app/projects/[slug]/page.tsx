@@ -79,8 +79,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
 
+  const isNetworkProject = !project.category || project.category === "network";
   const currentSeo = SEO_CONFIG_MAP[project.slug];
-  const title = currentSeo ? currentSeo.title : `${project.title} — Network Topology & Lab Guide`;
+  const title = currentSeo
+    ? currentSeo.title
+    : isNetworkProject
+      ? `${project.title} — Network Topology & Lab Guide`
+      : project.title;
   const description = currentSeo ? currentSeo.descId : `${project.descriptionEn} | ${project.descriptionId}`;
   const customKeywords = currentSeo ? currentSeo.keywords : [];
 
@@ -91,9 +96,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ...customKeywords,
       ...project.stack,
       ...project.tags,
-      "Cisco Packet Tracer",
-      "Cisco IOS CLI",
-      "Network Engineering Lab",
+      ...(isNetworkProject ? ["Cisco Packet Tracer", "Cisco IOS CLI", "Network Engineering Lab"] : []),
     ],
     openGraph: {
       title,

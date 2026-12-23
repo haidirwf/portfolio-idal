@@ -28,6 +28,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
   const project = getProjectBySlug(slug);
   const { t } = useLanguage();
   const [copiedConfig, setCopiedConfig] = React.useState(false);
+  const isWebProject = project?.category === "web" || project?.category === "uiux";
 
   if (!project) return null;
 
@@ -75,23 +76,6 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         <p className="text-sm sm:text-base text-muted-foreground font-sans max-w-2xl leading-relaxed">
           {t(project.descriptionId, project.descriptionEn)}
         </p>
-
-        {/* README-style badges */}
-        {project.badges && project.badges.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {project.badges.map((badge) => (
-              <span
-                key={badge.label}
-                className={cn(
-                  "inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] font-medium",
-                  badge.color
-                )}
-              >
-                {badge.label}
-              </span>
-            ))}
-          </div>
-        )}
 
         {/* Links & Download Bar */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -234,18 +218,24 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         </>
       )}
 
-      {/* Step-by-Step Lab & Configuration Guide (Roadmap Style - Frameless on mobile, spacious card on desktop) */}
+      {/* README / Article Section: clean open editorial layout for web/UI/UX, roadmap box for network labs */}
       {(project.articleContentId || project.articleContentEn) && (
-        <section className="space-y-6 sm:border sm:border-border/80 sm:bg-card/60 sm:p-8 sm:rounded-xl sm:shadow-xs">
-          <div className="flex items-center gap-2 pb-3 border-b border-border/40">
-            {project.category === "web" || project.category === "uiux" ? (
+        <section
+          className={cn(
+            "space-y-6",
+            !isWebProject &&
+              "sm:border sm:border-border/80 sm:bg-card/60 sm:p-8 sm:rounded-xl sm:shadow-xs"
+          )}
+        >
+          <div className="flex items-center gap-2 pb-3 border-b border-border/60">
+            {isWebProject ? (
               <BookOpen className="size-4 text-primary" />
             ) : (
               <Terminal className="size-4 text-primary" />
             )}
             <h2 className="text-base sm:text-lg font-bold font-sans tracking-tight text-foreground">
-              {project.category === "web" || project.category === "uiux"
-                ? t("Overview & Dokumentasi (README)", "Overview & Documentation (README)")
+              {isWebProject
+                ? t("Overview & Dokumentasi", "Overview & Documentation")
                 : t("Panduan Konfigurasi & Lab Step-by-Step", "Step-by-Step Lab & Configuration Tutorial")}
             </h2>
           </div>
@@ -257,7 +247,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
               let stepCounter = 0;
 
               return (
-                <div className="relative space-y-0">
+                <div className={cn("relative", isWebProject ? "space-y-8" : "space-y-0")}>
                   {sections.map((sec, idx) => {
                     const lines = sec.trim().split("\n");
                     const rawHeading = lines[0].replace(/^###\s+/, "");
@@ -272,25 +262,38 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
                     const isLast = idx === sections.length - 1;
 
                     return (
-                      <div key={idx} className="relative flex gap-3 sm:gap-5 group">
-                        {/* Left Timeline Rail (Dashed line + Numbered Circle Node) */}
-                        <div className="flex flex-col items-center shrink-0 w-6 sm:w-7 pt-0.5">
-                          {/* Numbered / Icon Node matching reference image */}
-                          <div className={cn(
-                            "size-6 sm:size-7 rounded-full border border-foreground/60 dark:border-zinc-400 flex items-center justify-center font-sans text-xs font-semibold z-10 transition-colors bg-background text-foreground shrink-0 shadow-xs"
-                          )}>
-                            {idx + 1}
-                          </div>
+                      <div
+                        key={idx}
+                        className={cn(
+                          isWebProject
+                            ? "space-y-3"
+                            : "relative flex gap-3 sm:gap-5 group"
+                        )}
+                      >
+                        {/* Left Timeline Rail (Network Labs Only) */}
+                        {!isWebProject && (
+                          <div className="flex flex-col items-center shrink-0 w-6 sm:w-7 pt-0.5">
+                            <div className={cn(
+                              "size-6 sm:size-7 rounded-full border border-foreground/60 dark:border-zinc-400 flex items-center justify-center font-sans text-xs font-semibold z-10 transition-colors bg-background text-foreground shrink-0 shadow-xs"
+                            )}>
+                              {idx + 1}
+                            </div>
 
-                          {/* Vertical Dashed Connecting Line (Only if not the last item) */}
-                          {!isLast && (
-                            <div className="w-[1px] flex-1 border-l-2 border-dashed border-zinc-300 dark:border-zinc-700 my-1 min-h-[30px]" />
-                          )}
-                        </div>
+                            {!isLast && (
+                              <div className="w-[1px] flex-1 border-l-2 border-dashed border-zinc-300 dark:border-zinc-700 my-1 min-h-[30px]" />
+                            )}
+                          </div>
+                        )}
 
                         {/* Right Content Column */}
-                        <div className={cn("flex-1 space-y-3 min-w-0", !isLast ? "pb-8 sm:pb-10" : "pb-2")}>
-                          <h3 className="text-sm sm:text-base font-bold font-sans text-foreground pt-0.5 leading-snug">
+                        <div className={cn(
+                          "flex-1 space-y-3 min-w-0",
+                          !isWebProject && (!isLast ? "pb-8 sm:pb-10" : "pb-2")
+                        )}>
+                          <h3 className={cn(
+                            "font-bold font-sans text-foreground leading-snug",
+                            isWebProject ? "text-base sm:text-lg tracking-tight pt-1" : "text-sm sm:text-base pt-0.5"
+                          )}>
                             {rawHeading.replace(/^\d+[\.\)]\s*/, "")}
                           </h3>
 
@@ -508,7 +511,23 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
           </div>
         );
       })()}
-    </div>
+        </div>
+        {/* README badges moved to the bottom */}
+        {project.badges && project.badges.length > 0 && (
+          <div className="pt-6 border-t border-border/60 flex flex-wrap items-center gap-1.5">
+            {project.badges.map((badge) => (
+              <span
+                key={badge.label}
+                className={cn(
+                  "inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] font-medium",
+                  badge.color
+                )}
+              >
+                {badge.label}
+              </span>
+            ))}
+          </div>
+        )}
   </section>
 )}
     </div>
