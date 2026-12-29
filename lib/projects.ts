@@ -456,7 +456,7 @@ npm run dev
     ],
     stack: ["React 19", "Vite 8", "TypeScript", "Tailwind CSS", "Motion", "Radix UI", "React Router v7", "Supabase"],
     github: "https://github.com/FaishalFaiz/ITQAN-Sistem-Mutabaah-Tahfidz-Terpadu",
-    demo: "https://itqan.id",
+    demo: "https://itqan-santrivision.vercel.app/",
     featured: true,
     tags: ["Web App", "UI/UX", "Clean Enterprise", "EdTech", "Supabase"],
     deviceType: "router",
