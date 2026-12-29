@@ -48,6 +48,177 @@ export interface Project extends ProjectSummary {
 
 export const PROJECTS: Project[] = [
   {
+    title: "FIRST THINGS.",
+    subtitleId: "Platform Lifestyle Discovery",
+    subtitleEn: "Lifestyle Discovery Platform",
+    slug: "first-things",
+    descriptionId: "Platform lifestyle discovery oleh Persulungan untuk menemukan produk, tempat, layanan, pengalaman, dan bacaan terkurasi. Dilengkapi instant quick-view modal, pelacakan klik/view real-time, akun pengguna & favorit, serta CMS Admin Panel terproteksi berbasis Next.js 16, Prisma, dan Supabase.",
+    descriptionEn: "A curated lifestyle discovery platform by Persulungan for finding products, places, services, experiences, and reads. Features instant quick-view modals, real-time view/click analytics, user accounts & favorites, and a protected CMS Admin Panel built with Next.js 16, Prisma, and Supabase.",
+    overviewId: "FIRST THINGS. adalah platform lifestyle discovery oleh Persulungan yang dirancang sebagai satu destinasi tenang bagi anak sulung untuk menemukan produk, tempat, layanan, pengalaman, dan bacaan yang benar-benar mereka nikmati sendiri.",
+    overviewEn: "FIRST THINGS. is a lifestyle discovery platform by Persulungan designed as one calm destination for firstborns to discover curated products, places, services, experiences, and reads.",
+    problemId: "Rekomendasi gaya hidup tersebar di media sosial, marketplace, blog, dan komunitas yang berbeda-beda sehingga pengalaman menemukan sesuatu terasa terpecah.",
+    problemEn: "Lifestyle recommendations are scattered across social media, marketplaces, blogs, and separate communities, fragmenting the discovery experience.",
+    solutionId: "Membangun platform terkurasi dengan Next.js App Router, Prisma ORM, dan Supabase (PostgreSQL & Storage), lengkap dengan instant quick-view modal, pelacakan affiliate /go/[slug], analitik real-time, dan CMS Admin Panel.",
+    solutionEn: "Built a curated web platform using Next.js App Router, Prisma ORM, and Supabase (PostgreSQL & Storage) with instant quick-view modals, /go/[slug] affiliate redirect tracking, real-time analytics, and a full CMS Admin Panel.",
+    cover: "/projects/firstthings/hero-preview.webp",
+    icon: "/projects/firstthings/logo.webp",
+    gallery: [
+      "/projects/firstthings/hero-preview.webp"
+    ],
+    year: "2026",
+    category: "web",
+    badges: [
+      { label: "version 0.1.0", color: "bg-[#D84040]/10 text-[#D84040] border-[#D84040]/30" },
+      { label: "Next.js 16.5", color: "bg-slate-500/10 text-foreground border-border" },
+      { label: "React 19.3", color: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30" },
+      { label: "TypeScript 5", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30" },
+      { label: "Tailwind CSS v4", color: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30" },
+      { label: "Prisma 6.19", color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30" },
+      { label: "Supabase", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" },
+      { label: "Zod 4", color: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/30" },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "Supabase", "Zod"],
+    github: "https://github.com/haidirwf/FirstThings",
+    demo: "https://firstthings.vercel.app",
+    featured: true,
+    tags: ["Fullstack Web", "Next.js", "CMS", "Supabase", "Prisma"],
+    deviceType: "router",
+    articleContentId: `
+### 1. Latar Belakang & Tujuan
+
+**FIRST THINGS.** adalah platform *lifestyle discovery* oleh **Persulungan** yang dirancang sebagai satu destinasi tenang bagi anak sulung untuk menemukan produk, tempat, layanan, pengalaman, dan bacaan yang benar-benar mereka nikmati sendiri.
+
+* **The Insight:** Anak sulung sering sibuk mencari solusi sendiri dan memenuhi ekspektasi harian, tetapi juga berhak memiliki ruang untuk mengeksplorasi hal-hal yang mereka sukai secara personal.
+* **The Gap:** Rekomendasi tersebar di media sosial, marketplace, blog, dan komunitas yang berbeda-beda sehingga pengalaman menemukan sesuatu terasa terpecah.
+* **The Opportunity:** Menghadirkan satu destinasi terkurasi dari **Persulungan** dengan pengalaman cepat dan tenang.
+
+---
+
+### 2. Fitur Utama
+
+* **Beranda & Instant Quick-View Modal:** Hero Persulungan, bar pencarian & filter cepat, *Sulung Picks*, Koleksi Kurasi, Promo Pilihan, rekomendasi *Untuk Kamu*, grid 8 Kategori, serta popup quick-view produk tanpa reload halaman.
+* **Jelajahi, Koleksi & Promo (\`/discover\`, \`/curated\`, \`/deals\`):** Pencarian kata kunci, filter 8 kategori gaya hidup, filter tipe item, toggle *Sulung Picks*, sorting, dan pagination.
+* **Akun Pengguna & Favorit (\`/masuk\`, \`/tersimpan\`):** Registrasi/login terpisah dari admin, simpan item favorit, serta rekomendasi personal berdasarkan kategori tersimpan.
+* **CMS Admin Panel (\`/admin\`):** Dashboard KPI 30 hari, CRUD listing + upload foto ke Supabase Storage, kelola koleksi & kategori, moderasi kiriman pengunjung (\`/admin/submissions\`), serta analitik & export CSV.
+* **Pelacakan & Redirect Affiliate (\`/go/[slug]\`):** Mencatat outbound click (\`source\`, \`campaign\`, \`referrer\`) sebelum redirect \`302\`, serta tracking view dan search log.
+
+---
+
+### 3. Standar Desain UI/UX
+
+| Unsur Desain | Penerapan & Standar Nilai |
+| :--- | :--- |
+| **Brand Primary** | Persulungan Red (#D84040, hover #B52F2F, soft #FBEBEB) |
+| **Surface & Canvas** | Surface #FFFFFF, Canvas #F8F7F7, Border #ECE7E7 / #D6CECE |
+| **Teks & Harga** | Ink #1D1818, Muted #6C6060 |
+| **Tipografi** | Plus Jakarta Sans (UI & isi), Instrument Serif (aksen italic) |
+| **Status CMS** | Hijau (Tayang), Biru (Terjadwal), Kuning (Draf), Netral (Arsip) |
+
+---
+
+### 4. Peta Rute & Navigasi Aplikasi
+
+| Rute URL | Akses | Deskripsi & Fungsi |
+| :--- | :--- | :--- |
+| **/** | Publik | Beranda (*Sulung Picks*, Koleksi, Promo, 8 Kategori) |
+| **/discover** | Publik | Jelajahi semua item dengan pencarian, filter, & sorting |
+| **/categories/[slug]** | Publik | Daftar item per kategori gaya hidup |
+| **/curated & /deals** | Publik | Koleksi kurasi tematik & promo aktif |
+| **/listings/[slug]** | Publik | Halaman penuh detail item (SEO & share link) |
+| **/masuk & /tersimpan** | Publik / User | Login/registrasi pengguna & daftar favorit |
+| **/go/[slug]** | Publik | Redirect aman & pelacakan klik outbound |
+| **/admin** | Admin | Dashboard KPI, CRUD listing, koleksi, & analitik CSV |
+
+---
+
+### 5. Teknologi & Instalasi Cepat
+
+* **Core:** Next.js 16.5 (App Router, Turbopack), React 19.3, TypeScript 5, Tailwind CSS v4
+* **Database & Validasi:** Prisma 6.19, Supabase (PostgreSQL & Storage), Zod 4
+
+\`\`\`bash
+git clone https://github.com/haidirwf/FirstThings.git
+cd FirstThings
+pnpm install
+pnpm dev
+\`\`\`
+
+---
+
+### 6. Keamanan & Performa
+
+* **Keamanan:** Cookie HTTP-only terpisah admin/user (\`scrypt\` + HMAC-SHA256), validasi origin CSRF, Zod validation, rate limiting per IP, validasi magic bytes upload gambar, proteksi anti open-redirect, sanitasi CSV formula injection, dan security headers lengkap (CSP, X-Frame-Options, nosniff).
+* **Performa:** \`unstable_cache\` (60s), \`staleTimes\` untuk navigasi balik instan, \`prefetch\`, lazy/async decoding gambar, NavProgress bar, dan quick-view modal instan.
+`,
+    articleContentEn: `
+### 1. Background & Purpose
+
+**FIRST THINGS.** is a *lifestyle discovery* platform by **Persulungan** designed as a single calm destination for firstborns to discover curated products, places, services, experiences, and reads they genuinely enjoy.
+
+* **The Insight:** Firstborns often focus on solving problems and meeting daily expectations, yet deserve a quiet space to explore what they personally enjoy.
+* **The Gap:** Recommendations are scattered across social media, marketplaces, blogs, and separate communities.
+* **The Opportunity:** Bring curated discoveries together in one calm, editorial destination by **Persulungan**.
+
+---
+
+### 2. Key Features
+
+* **Home & Instant Quick-View Modal:** Persulungan hero, search & quick filters, *Sulung Picks*, Curated Collections, Featured Deals, personalized *For You* picks, 8 Category grid, and instant quick-view product modal without page reloads.
+* **Discover, Collections & Deals (\`/discover\`, \`/curated\`, \`/deals\`):** Keyword search, 8 lifestyle categories, item type filters, *Sulung Picks* toggle, sorting, and pagination.
+* **User Accounts & Favorites (\`/masuk\`, \`/tersimpan\`):** Separate public user auth, saved items list, and personalized recommendations based on saved categories.
+* **CMS Admin Panel (\`/admin\`):** 30-day KPI dashboard, listing CRUD with Supabase Storage image uploads, collection & category managers, submission moderation, and analytics with CSV export.
+* **Affiliate Redirect & Analytics (\`/go/[slug]\`):** Safe click tracking (\`source\`, \`campaign\`, \`referrer\`) before \`302\` redirect, plus view tracking and search logging.
+
+---
+
+### 3. UI/UX Design Standards
+
+| Design Element | Standard & Value |
+| :--- | :--- |
+| **Brand Primary** | Persulungan Red (#D84040, hover #B52F2F, soft #FBEBEB) |
+| **Surface & Canvas** | Surface #FFFFFF, Canvas #F8F7F7, Border #ECE7E7 / #D6CECE |
+| **Text & Pricing** | Ink #1D1818, Muted #6C6060 |
+| **Typography** | Plus Jakarta Sans (UI & body), Instrument Serif (italic accents) |
+| **CMS Status** | Green (Published), Blue (Scheduled), Yellow (Draft), Neutral (Archived) |
+
+---
+
+### 4. Application Route Map
+
+| Route URL | Access | Description & Purpose |
+| :--- | :--- | :--- |
+| **/** | Public | Homepage (*Sulung Picks*, Collections, Deals, 8 Categories) |
+| **/discover** | Public | Browse all listings with search, filters, & sorting |
+| **/categories/[slug]** | Public | Items filtered by lifestyle category |
+| **/curated & /deals** | Public | Thematic editorial collections & active deals |
+| **/listings/[slug]** | Public | Full item detail page (SEO & direct sharing) |
+| **/masuk & /tersimpan** | Public / User | User auth & saved favorites |
+| **/go/[slug]** | Public | Safe redirect & outbound click tracking |
+| **/admin** | Admin | KPI dashboard, listing CRUD, collections, & CSV analytics |
+
+---
+
+### 5. Tech Stack & Quick Start
+
+* **Core:** Next.js 16.5 (App Router, Turbopack), React 19.3, TypeScript 5, Tailwind CSS v4
+* **Database & Validation:** Prisma 6.19, Supabase (PostgreSQL & Storage), Zod 4
+
+\`\`\`bash
+git clone https://github.com/haidirwf/FirstThings.git
+cd FirstThings
+pnpm install
+pnpm dev
+\`\`\`
+
+---
+
+### 6. Security & Performance
+
+* **Security:** Separate HTTP-only admin/user cookies (\`scrypt\` + HMAC-SHA256), CSRF origin validation, Zod validation, per-IP rate limiting, magic-byte image upload validation, anti open-redirect protection, CSV formula sanitization, and full security headers (CSP, X-Frame-Options, nosniff).
+* **Performance:** \`unstable_cache\` (60s), \`staleTimes\` for instant back navigation, link prefetching, lazy/async image decoding, NavProgress bar, and instant quick-view modals.
+`
+  },
+  {
     title: "tautanAI",
     subtitleId: "WhatsApp AI Commerce",
     subtitleEn: "WhatsApp AI Commerce",
