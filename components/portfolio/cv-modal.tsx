@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { X, Printer, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 
@@ -11,6 +12,11 @@ interface CvModalProps {
 
 export function CvModal({ open, onClose }: CvModalProps) {
   const { t } = useLanguage();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
@@ -29,13 +35,13 @@ export function CvModal({ open, onClose }: CvModalProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
   const handlePrint = () => {
     window.print();
   };
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -275,6 +281,7 @@ export function CvModal({ open, onClose }: CvModalProps) {
           </section>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
