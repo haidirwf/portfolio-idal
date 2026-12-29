@@ -6,8 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # GIT & VERSION CONTROL RULES
 
-- **Commit**: Automatically create a git commit only on the `dev` branch for every completed change/task.
-- **Merge**: DO NOT merge `dev` to `main` unless explicitly requested by the user.
+- **Commit**: Automatically create a git commit directly on the `main` branch for every completed change/task.
 - **Push**: DO NOT run `git push` under any circumstances unless explicitly instructed by the user.
 - **Verification**: After committing, always run `rtk npm run build` to verify there are no build or compilation errors.
 - **Push**: DO NOT EVER PUSH ANY CHANGE EXCEPT I ASK YOU TO.
