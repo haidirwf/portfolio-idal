@@ -5,8 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Moon, Sun, ArrowUpRight } from "lucide-react";
+import { Moon, Sun, FileText } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
+import { CvModal } from "@/components/portfolio/cv-modal";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -14,6 +15,7 @@ export function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [mounted, setMounted] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [cvOpen, setCvOpen] = React.useState(false);
   const headerRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
@@ -116,6 +118,17 @@ export function Navbar() {
 
         {/* Right: Tools & Social */}
         <div className="flex items-center gap-1">
+          {/* CV Popup Button */}
+          <button
+            type="button"
+            onClick={() => setCvOpen(true)}
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-border bg-secondary/50 hover:bg-secondary text-xs font-medium text-foreground transition-colors cursor-pointer mr-0.5"
+            aria-label={t("Lihat CV", "View CV")}
+          >
+            <FileText className="size-3.5" />
+            <span>CV</span>
+          </button>
+
           {/* Social Icons */}
           <a
             href="https://github.com/haidirwf"
@@ -267,6 +280,9 @@ export function Navbar() {
           onClick={() => setMenuOpen(false)}
         />
       )}
+
+      {/* CV Popup Modal */}
+      <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </>
   );
 }
